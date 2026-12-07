@@ -76,11 +76,11 @@
                         <i data-lucide="package-check" aria-hidden="true"></i><span class="sidebar-link-label">Fulfillment Queue</span>
                     </a>
                     <a href="{{ route('inventory.index') }}" title="Manage Inventory" aria-label="Manage Inventory" class="nav-link-custom {{ request()->routeIs('inventory.*') ? 'active' : '' }}">
-                        <i data-lucide="boxes" aria-hidden="true"></i><span class="sidebar-link-label">Manage Inventory</span>
+                        <i data-lucide="boxes" aria-hidden="true"></i><span class="sidebar-link-label">Manage Supply</span>
                     </a>
 
                     <div class="nav-section-label">Insights</div>
-                    <a href="{{ route('admin.reports.index') }}" title="Operational Analytics" aria-label="Operational Analytics" class="nav-link-custom {{ request()->routeIs('admin.reports.index', 'admin.reports.analytics') ? 'active' : '' }}">
+                    <a href="{{ route('admin.reports.index') }}" title="Operational Analytics" aria-label="Operational Analytics" Class="nav-link-custom {{ request()->routeIs('admin.reports.index', 'admin.reports.analytics') ? 'active' : '' }}">
                         <i data-lucide="chart-no-axes-combined" aria-hidden="true"></i><span class="sidebar-link-label">Operational Analytics</span>
                     </a>
                     <a href="{{ route('admin.reports.builder') }}" title="Report Center" aria-label="Report Center" class="nav-link-custom {{ request()->routeIs('admin.reports.builder', 'admin.reports.generate') ? 'active' : '' }}">
