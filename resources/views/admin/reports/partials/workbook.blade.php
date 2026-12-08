@@ -28,16 +28,19 @@
 <section class="report-workbook" aria-label="Report workbook">
     <form action="{{ route('admin.reports.builder') }}#report-preview" method="GET" id="reportForm" class="report-control-panel no-print" data-dynamic-search>
         @if(request('supply_id') && in_array($reportType, ['inventory_movements', 'item_usage']))<input type="hidden" name="supply_id" value="{{ request('supply_id') }}">@endif
-        <div id="reportTabs" class="report-tab-strip" role="radiogroup" aria-label="Report sheets">
-            @foreach($reportOptions as $value => [$label, $icon])
-                <label @if($reportType === $value) id="selectedReportTab" @endif class="report-tab {{ $reportType === $value ? 'is-selected' : '' }}">
-                    <input type="radio" name="report_type" value="{{ $value }}" class="visually-hidden" @checked($reportType === $value) data-filter-navigate>
-                    <i data-lucide="{{ $icon }}" aria-hidden="true"></i><span>{{ $label }}</span>
-                </label>
-            @endforeach
-        </div>
         <div class="report-sheet-toolbar">
-            <div class="report-sheet-title"><i data-lucide="sheet" aria-hidden="true"></i><div><strong>{{ $reportOptions[$reportType][0] }}</strong><small>{{ $scopeCopy }}</small></div></div>
+            <div class="report-sheet-title">
+                <i data-lucide="sheet" aria-hidden="true"></i>
+                <div class="report-sheet-title-copy">
+                    <label for="reportType" class="visually-hidden">Report type</label>
+                    <select id="reportType" name="report_type" form="reportForm" class="form-select report-type-select" data-filter-navigate>
+                        @foreach($reportOptions as $value => [$label])
+                            <option value="{{ $value }}" @selected($reportType === $value)>{{ $label }}</option>
+                        @endforeach
+                    </select>
+                    <small>{{ $scopeCopy }}</small>
+                </div>
+            </div>
             <div class="report-export-actions">
                 <button type="submit" name="print" value="1" formtarget="_blank" class="report-tool-button" data-download><i data-lucide="printer" aria-hidden="true"></i> Print</button>
                 <button type="button" id="downloadPdfButton" class="report-tool-button"><i data-lucide="file-down" aria-hidden="true"></i> PDF</button>
@@ -80,9 +83,32 @@
                 <div class="report-filter"><label for="account_status">Account status</label><select id="account_status" name="account_status" class="form-select"><option value="">All accounts</option>@foreach(['active', 'pending', 'suspended'] as $status)<option value="{{ $status }}" @selected(request('account_status') === $status)>{{ ucfirst($status) }}</option>@endforeach</select></div>
             @endif
             @if($reportType === 'requisitions')
+                <div class="report-filter"><label for="requestor_id">Requestor</label><select id="requestor_id" name="requestor_id" class="form-select"><option value="">All requestors</option>@foreach($requestorOptions as $requestor)<option value="{{ $requestor->id }}" @selected((string) request('requestor_id') === (string) $requestor->id)>{{ $requestor->name }} ({{ $requestor->department ?: 'Unassigned' }})</option>@endforeach</select></div>
                 <div class="report-filter"><label for="date_basis">Date basis</label><select id="date_basis" name="date_basis" class="form-select"><option value="submitted" @selected(request('date_basis', 'submitted') === 'submitted')>Submitted</option><option value="fulfilled" @selected(request('date_basis') === 'fulfilled')>Completed / released</option></select></div>
                 <div class="report-filter is-short"><label for="tier">Tier</label><select id="tier" name="tier" class="form-select"><option value="">All tiers</option><option value="minor" @selected(request('tier') === 'minor')>Minor</option><option value="major" @selected(request('tier') === 'major')>Major</option></select></div>
-                <div class="report-filter"><label for="status">Status</label><select id="status" name="status" class="form-select"><option value="">All statuses</option>@foreach(['pending', 'pending_dept', 'approved_dept', 'approved_vp', 'approved_provost', 'approved_president', 'for_clarification', 'processing', 'ready_for_pickup', 'completed', 'released', 'rejected', 'withdrawn'] as $status)<option value="{{ $status }}" @selected(request('status') === $status)>{{ ucwords(str_replace('_', ' ', $status)) }}</option>@endforeach</select></div>
+                <div class="report-filter"><label for="status_group">Status</label><select id="status_group" name="status_group" class="form-select">
+                    <option value="" @selected(!request('status_group'))>All Status</option>
+                    <option value="pending" @selected(request('status_group') === 'pending')>Pending</option>
+                    <option value="approved" @selected(request('status_group') === 'approved')>Approved</option>
+                </select></div>
+                <div class="report-filter" data-status-group-field @if(!request('status_group')) hidden @endif>
+                    <label for="status" data-status-group-label data-pending-label="Pending status" data-approved-label="Approved status">{{ request('status_group') === 'approved' ? 'Approved status' : 'Pending status' }}</label>
+                    <select id="status" name="status" class="form-select" @disabled(!request('status_group'))>
+                        <option value="">All matching statuses</option>
+                        @foreach(['pending' => ['pending_dept_head' => 'Pending (Dept Head)', 'pending_vp_finance' => 'Pending (VP Finance)', 'pending_vp_admin' => 'Pending (VP Administration)', 'pending_provost' => 'Pending (Provost)', 'pending_president' => 'Pending (President)'], 'approved' => ['approved_vp_finance' => 'Approved (VP Finance)', 'approved_president' => 'Approved (President)']] as $group => $statuses)
+                            @foreach($statuses as $value => $label)<option value="{{ $value }}" data-status-group="{{ $group }}" @if(request('status_group') !== $group) hidden disabled @endif @selected(request('status') === $value)>{{ $label }}</option>@endforeach
+                        @endforeach
+                    </select>
+                </div>
+                <div class="report-column-options">
+                    <input type="hidden" name="column_preferences" value="1">
+                    <details>
+                        <summary>Print / export columns</summary>
+                        <span>Choose fields to leave out of the preview and exports.</span>
+                        <label><input type="checkbox" name="exclude_columns[]" value="specifications" @checked(in_array('specifications', request('exclude_columns', []), true))> Exclude Specifications</label>
+                        <label><input type="checkbox" name="exclude_columns[]" value="unit_price" @checked(in_array('unit_price', request('exclude_columns', []), true))> Exclude Unit Price</label>
+                    </details>
+                </div>
             @endif
             @if(in_array($reportType, ['inventory', 'inventory_movements', 'item_usage']))
                 <div class="report-filter"><label for="category">Item category</label><select id="category" name="category" class="form-select"><option value="">All categories</option>@foreach(['Cleaning Supplies', 'Construction Supplies', 'Drugs and Medicines', 'Maintenance Supplies', 'Medical Supplies', 'Non-Medical Supplies', 'Office Supplies'] as $category)<option value="{{ $category }}" @selected(request('category') === $category)>{{ $category }}</option>@endforeach</select></div>

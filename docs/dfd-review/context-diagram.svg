@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="900" viewBox="0 0 1400 900" role="img" aria-labelledby="title desc">
+  <title id="title">Context Diagram — Supply Management Office Request Tracking and Inventory System</title>
+  <desc id="desc">A context diagram showing data exchanged between the system and requestors, authorized signatories, and the SMO In-Charge.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#243247"/></marker>
+    <style>
+      text{font-family:Arial,Helvetica,sans-serif;fill:#182334}.title{font-size:27px;font-weight:700}.subtitle{font-size:16px;fill:#526176}.entity{fill:#f2f6fb;stroke:#31435c;stroke-width:2.5}.system{fill:#e8f2ff;stroke:#1e4f91;stroke-width:3}.entityTitle{font-size:20px;font-weight:700}.systemTitle{font-size:22px;font-weight:700}.flow{fill:none;stroke:#243247;stroke-width:2.4;marker-end:url(#arrow)}.label{font-size:15px;font-weight:600}.note{font-size:14px;fill:#526176}
+    </style>
+  </defs>
+  <rect width="1400" height="900" fill="#fff"/>
+  <text x="700" y="48" text-anchor="middle" class="title">Context Diagram</text>
+  <text x="700" y="77" text-anchor="middle" class="subtitle">Supply Management Office Request Tracking and Inventory System</text>
+
+  <!-- External entities -->
+  <rect x="55" y="155" width="245" height="125" rx="12" class="entity"/>
+  <text x="177" y="210" text-anchor="middle" class="entityTitle">REQUESTOR</text>
+  <text x="177" y="239" text-anchor="middle" class="note">Employee / Faculty / Staff</text>
+
+  <rect x="1100" y="155" width="245" height="125" rx="12" class="entity"/>
+  <text x="1222" y="205" text-anchor="middle" class="entityTitle">AUTHORIZED</text>
+  <text x="1222" y="232" text-anchor="middle" class="entityTitle">SIGNATORY</text>
+  <text x="1222" y="257" text-anchor="middle" class="note">School Admin / Approver</text>
+
+  <rect x="575" y="700" width="250" height="125" rx="12" class="entity"/>
+  <text x="700" y="755" text-anchor="middle" class="entityTitle">SMO IN-CHARGE</text>
+  <text x="700" y="785" text-anchor="middle" class="note">Supply Management Office</text>
+
+  <!-- System -->
+  <rect x="455" y="340" width="490" height="205" rx="20" class="system"/>
+  <text x="700" y="394" text-anchor="middle" class="note" style="font-size:17px;font-weight:700">0</text>
+  <line x1="455" y1="412" x2="945" y2="412" stroke="#1e4f91" stroke-width="2"/>
+  <text x="700" y="455" text-anchor="middle" class="systemTitle">SUPPLY MANAGEMENT OFFICE</text>
+  <text x="700" y="486" text-anchor="middle" class="systemTitle">REQUEST TRACKING AND</text>
+  <text x="700" y="517" text-anchor="middle" class="systemTitle">INVENTORY SYSTEM</text>
+
+  <!-- Requestor to system -->
+  <path d="M300 180 H395 V365 H455" class="flow"/>
+  <text x="310" y="166" class="label">Registration details and login credentials</text>
+  <path d="M300 235 H375 V390 H455" class="flow"/>
+  <text x="310" y="258" class="label">Supply requisition details / changes</text>
+  <path d="M455 500 H365 V265 H300" class="flow"/>
+  <text x="310" y="325" class="label">Account result, submission confirmation,</text>
+  <text x="310" y="345" class="label">request status, and notifications</text>
+  <path d="M300 275 H335 V530 H455" class="flow"/>
+  <text x="310" y="425" class="label">Request ID / status lookup</text>
+
+  <!-- Signatory to system -->
+  <path d="M1100 180 H1005 V365 H945" class="flow"/>
+  <text x="960" y="160" class="label">Login credentials</text>
+  <path d="M1100 235 H1025 V390 H945" class="flow"/>
+  <text x="960" y="258" class="label">Approval / rejection / clarification decision</text>
+  <path d="M945 485 H1035 V300 H1100" class="flow"/>
+  <text x="960" y="325" class="label">Assigned requests and request details</text>
+  <path d="M945 515 H1060 V275 H1100" class="flow"/>
+  <text x="960" y="425" class="label">Pending-action notifications</text>
+
+  <!-- SMO to system and system to SMO -->
+  <path d="M625 700 V625 H545 V545" class="flow"/>
+  <text x="285" y="612" class="label">Login credentials; validation decisions</text>
+  <text x="285" y="632" class="label">and remarks; fulfillment / inventory updates</text>
+  <path d="M775 545 V625 H775 V700" class="flow"/>
+  <text x="800" y="612" class="label">Approved requests for validation,</text>
+  <text x="800" y="632" class="label">work queues, reports, and confirmations</text>
+
+  <text x="700" y="872" text-anchor="middle" class="note">One process represents the system boundary. Internal databases and workflows belong in a Level 1 DFD.</text>
+</svg>

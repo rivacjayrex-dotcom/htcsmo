@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1100" viewBox="0 0 1600 1100" role="img" aria-labelledby="title description">
+  <title id="title">Supply Management Office Tracking System Context Diagram</title>
+  <desc id="description">Context diagram showing requestors, approval roles, SMO staff, browser, API clients, email, and database exchanging information with the Supply Management Office Tracking System. Employees enter requested items, and SMO staff enter supply catalog item details. Stock levels and inventory transactions are outside scope.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L10,5 L0,10 z" fill="#52657a"/></marker>
+    <style>
+      text{font-family:Inter,Segoe UI,Arial,sans-serif;fill:#172b4d}.title{font-size:30px;font-weight:700}.subtitle{font-size:15px;fill:#52657a}.system-title{font-size:23px;font-weight:700;fill:#fff}.system-sub{font-size:15px;fill:#e8f1ff}.actor-title{font-size:16px;font-weight:650}.actor-sub{font-size:13px;fill:#52657a}.flow{fill:none;stroke:#52657a;stroke-width:2;marker-end:url(#arrow)}.flow-label{font-size:12px;fill:#344b64}.actor{fill:#fff;stroke:#9bb0c6;stroke-width:1.5}.system{fill:#175cd3;stroke:#1249a8;stroke-width:2}.service{fill:#f1f6fb;stroke:#9bb0c6;stroke-width:1.5}.db{fill:#f1f6fb;stroke:#9bb0c6;stroke-width:1.5}.note{font-size:13px;fill:#52657a}
+    </style>
+  </defs>
+  <rect width="1600" height="1100" fill="#f8fafc"/>
+  <text x="800" y="55" text-anchor="middle" class="title">System Context Diagram</text>
+  <text x="800" y="82" text-anchor="middle" class="subtitle">Supply Management Office Tracking System</text>
+
+  <!-- Central system -->
+  <rect x="555" y="390" width="490" height="250" rx="22" class="system"/>
+  <text x="800" y="465" text-anchor="middle" class="system-title">HTC Supply Management Office</text>
+  <text x="800" y="500" text-anchor="middle" class="system-title">Tracking System</text>
+  <line x1="635" y1="525" x2="965" y2="525" stroke="#80aaf5" stroke-width="1"/>
+  <text x="800" y="557" text-anchor="middle" class="system-sub">Requisitions with requested items � approvals</text>
+  <text x="800" y="583" text-anchor="middle" class="system-sub">status tracking � notifications � audit history</text>
+
+  <!-- Human actors -->
+  <rect x="50" y="160" width="245" height="95" rx="13" class="actor"/>
+  <text x="172" y="198" text-anchor="middle" class="actor-title">Employee / Faculty</text>
+  <text x="172" y="225" text-anchor="middle" class="actor-sub">Requestor</text>
+
+  <rect x="350" y="125" width="255" height="95" rx="13" class="actor"/>
+  <text x="477" y="163" text-anchor="middle" class="actor-title">Department Head</text>
+  <text x="477" y="190" text-anchor="middle" class="actor-sub">Department review</text>
+
+  <rect x="675" y="125" width="255" height="95" rx="13" class="actor"/>
+  <text x="802" y="163" text-anchor="middle" class="actor-title">VP for Finance</text>
+  <text x="802" y="190" text-anchor="middle" class="actor-sub">Minor request review</text>
+
+  <rect x="995" y="125" width="255" height="95" rx="13" class="actor"/>
+  <text x="1122" y="163" text-anchor="middle" class="actor-title">VP for Administration</text>
+  <text x="1122" y="190" text-anchor="middle" class="actor-sub">Major request review</text>
+
+  <rect x="350" y="255" width="255" height="95" rx="13" class="actor"/>
+  <text x="477" y="293" text-anchor="middle" class="actor-title">School Provost</text>
+  <text x="477" y="320" text-anchor="middle" class="actor-sub">Major request endorsement</text>
+
+  <rect x="675" y="255" width="255" height="95" rx="13" class="actor"/>
+  <text x="802" y="293" text-anchor="middle" class="actor-title">School President</text>
+  <text x="802" y="320" text-anchor="middle" class="actor-sub">Final major approval</text>
+
+  <rect x="995" y="255" width="255" height="95" rx="13" class="actor"/>
+  <text x="1122" y="293" text-anchor="middle" class="actor-title">SMO Staff</text>
+  <text x="1122" y="320" text-anchor="middle" class="actor-sub">Catalog item input and request tracking</text>
+
+  <!-- Access and services -->
+  <rect x="50" y="485" width="245" height="90" rx="13" class="service"/>
+  <text x="172" y="522" text-anchor="middle" class="actor-title">Web Browser</text>
+  <text x="172" y="548" text-anchor="middle" class="actor-sub">Pages and form submissions</text>
+
+  <rect x="50" y="660" width="245" height="90" rx="13" class="service"/>
+  <text x="172" y="697" text-anchor="middle" class="actor-title">External API Client</text>
+  <text x="172" y="723" text-anchor="middle" class="actor-sub">Versioned API access</text>
+
+  <rect x="1305" y="470" width="245" height="105" rx="13" class="service"/>
+  <text x="1427" y="510" text-anchor="middle" class="actor-title">Institutional Email</text>
+  <text x="1427" y="538" text-anchor="middle" class="actor-sub">Message delivery service</text>
+
+  <path d="M1370 675 C1370 655 1390 640 1427 640 C1464 640 1484 655 1484 675 L1484 755 C1484 775 1464 790 1427 790 C1390 790 1370 775 1370 755 Z" class="db"/>
+  <ellipse cx="1427" cy="675" rx="57" ry="17" fill="#f1f6fb" stroke="#9bb0c6" stroke-width="1.5"/>
+  <text x="1427" y="716" text-anchor="middle" class="actor-title">MySQL / MariaDB</text>
+  <text x="1427" y="740" text-anchor="middle" class="actor-sub">Persistent records</text>
+
+  <!-- Actor interactions, shown as grouped context flows -->
+  <path d="M172 255 C172 320 420 330 565 420" class="flow"/>
+  <text x="280" y="325" class="flow-label">Registration, requests with items, profile updates</text>
+  <path d="M565 445 C420 365 285 350 220 255" class="flow"/>
+  <text x="235" y="385" class="flow-label">Status, tracking, notifications</text>
+
+  <path d="M477 220 C477 285 590 325 630 390" class="flow"/>
+  <path d="M802 220 C802 285 800 325 800 390" class="flow"/>
+  <path d="M1122 220 C1122 285 1010 325 970 390" class="flow"/>
+  <path d="M605 302 C635 325 660 350 680 390" class="flow"/>
+  <path d="M802 350 L802 390" class="flow"/>
+  <path d="M995 302 C965 325 940 350 920 390" class="flow"/>
+  <text x="800" y="372" text-anchor="middle" class="flow-label">Review decisions, remarks, request details, SMO catalog item entries, tracking updates</text>
+
+  <path d="M295 530 L555 530" class="flow"/>
+  <text x="425" y="515" text-anchor="middle" class="flow-label">Web interaction</text>
+  <path d="M295 705 C405 705 470 650 590 625" class="flow"/>
+  <text x="425" y="690" text-anchor="middle" class="flow-label">API requests / responses</text>
+
+  <path d="M1045 495 C1145 460 1220 480 1305 510" class="flow"/>
+  <text x="1175" y="458" text-anchor="middle" class="flow-label">Approval, account and request status messages</text>
+  <path d="M1305 552 C1215 590 1145 590 1045 560" class="flow"/>
+  <text x="1175" y="610" text-anchor="middle" class="flow-label">Delivery result</text>
+
+  <path d="M1045 610 C1160 670 1245 715 1370 720" class="flow"/>
+  <path d="M1370 750 C1240 770 1160 700 1045 635" class="flow"/>
+  <text x="1188" y="735" text-anchor="middle" class="flow-label">Read / write application and audit records</text>
+
+  <text x="800" y="880" text-anchor="middle" class="note">Employees enter requested item details and quantities when submitting requisitions; SMO staff enter supply catalog item details for request entry.</text>
+  <text x="800" y="905" text-anchor="middle" class="note">Stock levels and inventory transactions are outside this system context; approval and requisition tracking are inside.</text>
+</svg>

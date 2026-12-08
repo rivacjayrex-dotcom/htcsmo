@@ -24,11 +24,6 @@
 
 <script>
     const initializeReportBuilder = () => {
-        const tabStrip = document.getElementById('reportTabs');
-        const selectedTab = document.getElementById('selectedReportTab');
-        if (tabStrip && selectedTab) {
-            tabStrip.scrollLeft = Math.max(0, selectedTab.offsetLeft - tabStrip.offsetLeft - (tabStrip.clientWidth - selectedTab.offsetWidth) / 2);
-        }
         const reportForm = document.getElementById('reportForm');
         const pdfButton = document.getElementById('downloadPdfButton');
         const pdfModalElement = document.getElementById('pdfGenerationModal');

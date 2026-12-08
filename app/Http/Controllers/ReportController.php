@@ -44,6 +44,11 @@ class ReportController extends Controller
         'user_activity',
     ];
 
+    private const REQUISITION_STATUS_GROUPS = [
+        'pending' => ['pending_dept_head', 'pending_vp_finance', 'pending_vp_admin', 'pending_provost', 'pending_president'],
+        'approved' => ['approved_vp_finance', 'approved_president'],
+    ];
+
     /**
      * Display the operational analytics dashboard.
      */
@@ -88,10 +93,15 @@ class ReportController extends Controller
             'date_to' => ['nullable', 'required_if:period,custom', 'date_format:Y-m-d', 'after_or_equal:date_from'],
             'account_status' => ['nullable', 'in:pending,active,suspended'],
             'date_basis' => ['nullable', 'in:submitted,fulfilled'],
+            'requestor_id' => ['nullable', 'integer', 'exists:users,id'],
+            'column_preferences' => ['nullable', 'boolean'],
+            'exclude_columns' => ['nullable', 'array'],
+            'exclude_columns.*' => ['in:specifications,unit_price'],
             'supply_id' => ['nullable', 'integer', 'min:1'],
             'dept' => ['nullable', 'string', 'max:100'],
             'tier' => ['nullable', 'in:minor,major'],
-            'status' => ['nullable', 'in:pending,pending_dept,approved_dept,approved_vp,approved_provost,approved_president,for_clarification,processing,ready_for_pickup,completed,released,rejected,withdrawn'],
+            'status_group' => ['nullable', 'in:pending,approved'],
+            'status' => ['nullable', 'in:pending,pending_dept,approved_dept,approved_vp,approved_provost,approved_president,for_clarification,processing,ready_for_pickup,completed,released,rejected,withdrawn,pending_dept_head,pending_vp_finance,pending_vp_admin,pending_provost,pending_president,approved_vp_finance'],
             'role' => ['nullable', 'in:'.implode(',', User::ROLES)],
             'category' => ['nullable', 'string', 'max:100'],
             'stock_filter' => ['nullable', 'in:low,out'],
@@ -101,6 +111,11 @@ class ReportController extends Controller
             'download_pdf' => ['nullable', 'boolean'],
             'print' => ['nullable', 'boolean'],
         ]);
+
+        if ($request->filled('status_group') && $request->filled('status')
+            && ! in_array($request->input('status'), self::REQUISITION_STATUS_GROUPS[$request->input('status_group')], true)) {
+            throw ValidationException::withMessages(['status' => 'Choose a status within the selected status group.']);
+        }
 
         $report = $this->buildReport($request);
 
@@ -169,6 +184,12 @@ class ReportController extends Controller
             default => $this->requisitionReport($request, $dateFrom, $dateTo),
         };
 
+        if ($reportType === 'requisitions' && $request->boolean('column_preferences')) {
+            $excluded = array_values(array_intersect($request->input('exclude_columns', []), ['specifications', 'unit_price']));
+            $report['columns'] = array_values(array_filter($report['columns'], fn (array $column) => ! in_array($column['key'], $excluded, true)));
+            $report['rows'] = $report['rows']->map(fn (array $row) => array_diff_key($row, array_flip($excluded)));
+        }
+
         if ($reportType === 'inventory') {
             $periodLabel = 'Current Inventory Snapshot';
         }
@@ -180,6 +201,9 @@ class ReportController extends Controller
             'reportDateFrom' => $dateFrom,
             'reportDateTo' => $dateTo,
             'departmentOptions' => Department::orderBy('dept_code')->pluck('dept_code'),
+            'requestorOptions' => $reportType === 'requisitions'
+                ? User::query()->with('academicDepartment')->whereIn('id', Requisition::query()->select('user_id')->distinct())->orderBy('name')->get(['id', 'name', 'department_id'])
+                : collect(),
             'basisLabel' => match ($reportType) {
                 'requisitions' => $request->input('date_basis') === 'fulfilled'
                     ? 'Period: completion date (closed_at); completed and legacy released requests only. Values are recorded request amounts, not audited expenditure.'
@@ -258,7 +282,12 @@ class ReportController extends Controller
         if ($request->filled('tier')) {
             $query->where('request_type', $request->tier);
         }
-        if ($request->filled('status')) {
+        if ($request->filled('requestor_id')) {
+            $query->where('user_id', $request->integer('requestor_id'));
+        }
+        if ($request->filled('status_group')) {
+            $this->applyRequisitionStatusFilter($query, $request);
+        } elseif ($request->filled('status')) {
             $query->where('status', $request->status);
         }
 
@@ -296,7 +325,7 @@ class ReportController extends Controller
             return $items->map(fn ($item) => [
                 'tracking' => $requisition->tracking_code,
                 'submitted' => ($requisition->submitted_at ?? $requisition->created_at)->format('Y-m-d H:i'),
-                'fulfilled_date' => $requisition->closed_at?->format('Y-m-d H:i') ?? '-',
+                'fulfilled_date' => $requisition->closed_at?->format('M d, Y h:i A') ?? '-',
                 'request_date' => $requisition->created_at->format('M d, Y'),
                 'submitted_at' => $formatTimestamp($requisition->submitted_at ?? $requisition->created_at),
                 'sla_warning_at' => $formatTimestamp($requisition->sla_warning_at),
@@ -318,7 +347,7 @@ class ReportController extends Controller
                 'unit' => $item?->unit ?: '-',
                 'unit_price' => (float) ($item?->unit_price ?? 0),
                 'line_total' => (float) ($item?->subtotal ?? 0),
-                'status' => ucwords(str_replace('_', ' ', $requisition->status)),
+                'status' => $this->requisitionStatusLabel($requisition),
             ]);
         })->values();
 
@@ -328,7 +357,7 @@ class ReportController extends Controller
             [
                 $this->column('tracking', 'Tracking No.'),
                 $this->column('submitted', 'Submitted'),
-                ...($isFulfilled ? [$this->column('fulfilled_date', 'Completed / Released At')] : []),
+                $this->column('fulfilled_date', 'Completed At'),
                 $this->column('requestor', 'Requestor'),
                 $this->column('department', 'Department'),
                 $this->column('tier', 'Tier'),
@@ -787,7 +816,7 @@ class ReportController extends Controller
 
         $definitions = [
             'requisitions' => [
-                'purpose' => 'Provides a line-by-line register of submitted requisitions, including requestor, purpose, item specifications, quantities, pricing, and current workflow status.',
+                'purpose' => 'Provides a line-by-line register of submitted requisitions with requestor, item, quantity, and workflow details based on the selected columns.',
                 'basis' => $request->input('date_basis') === 'fulfilled' ? 'Completion date (closed_at); completed / released only' : 'Submission date (submitted_at, falling back to created_at)',
                 'source' => 'Requisitions, requisition line items, and requestor account records. Amounts represent submitted values and may include requests that were not released.',
                 'group' => ['status', 'Workflow Status', 'line_total', 'Line Value', 'money'],
@@ -865,13 +894,19 @@ class ReportController extends Controller
             ? [
                 $this->column('category', 'Category'),
                 $this->column('tracking', 'Tracking No.'),
-                $this->column('item', 'Item / Specification'),
+                $this->column('item', 'Item'),
+                $this->column('specifications', 'Specifications'),
+                $this->column('fulfilled_date', 'Completed At'),
                 $this->column('quantity', 'Qty', 'number'),
                 $this->column('unit', 'Unit'),
                 $this->column('unit_price', 'Unit Price', 'money'),
                 $this->column('line_total', 'Total', 'money'),
             ]
             : $report['columns'];
+        if ($type === 'requisitions' && $request->boolean('column_preferences')) {
+            $excluded = $request->input('exclude_columns', []);
+            $detailColumns = array_values(array_filter($detailColumns, fn (array $column) => ! in_array($column['key'], $excluded, true)));
+        }
 
         $requestColumns = $type === 'requisitions'
             ? [
@@ -1024,18 +1059,81 @@ class ReportController extends Controller
     private function appliedFilterSummary(Request $request): string
     {
         $labels = [
-            'dept' => 'Department', 'tier' => 'Tier', 'status' => 'Status',
+            'dept' => 'Department', 'tier' => 'Tier', 'status_group' => 'Status Group', 'status' => 'Status',
+            'requestor_id' => 'Requestor ID',
             'role' => 'Role', 'account_status' => 'Account Status',
             'category' => 'Category', 'stock_filter' => 'Stock Health',
             'transaction_type' => 'Transaction Type',
             'supply_id' => 'Catalog Item ID', 'date_basis' => 'Requisition Date Basis',
         ];
 
-        return collect($labels)
+        $filters = collect($labels)
             ->filter(fn (string $label, string $key) => $request->filled($key))
             ->map(fn (string $label, string $key) => $label.': '.ucwords(str_replace('_', ' ', (string) $request->input($key))))
-            ->values()
-            ->join('; ');
+            ->values();
+
+        if ($request->filled('requestor_id')) {
+            $requestor = User::query()->find($request->integer('requestor_id'));
+            $filters->push('Requestor: '.($requestor?->name ?? 'Account #'.$request->integer('requestor_id')));
+        }
+        if ($request->boolean('column_preferences') && $request->filled('exclude_columns')) {
+            $filters->push('Excluded columns: '.collect($request->input('exclude_columns'))
+                ->map(fn (string $column) => $column === 'unit_price' ? 'Unit Price' : 'Specifications')->join(', '));
+        }
+
+        return $filters->join('; ');
+    }
+
+    private function requisitionStatusLabel(Requisition $requisition): string
+    {
+        return match ($requisition->status) {
+            'pending', 'pending_dept' => 'Pending (Dept Head)',
+            'approved_dept' => 'Pending ('.($requisition->request_type === 'minor' ? 'VP Finance' : 'VP Administration').')',
+            'approved_vp' => $requisition->request_type === 'major' ? 'Pending (Provost)' : 'Approved (VP Finance)',
+            'approved_provost' => 'Pending (President)',
+            'approved_president' => 'Approved (President)',
+            'for_clarification' => 'For Clarification',
+            'processing' => 'Processing (SMO)',
+            'ready_for_pickup' => 'Ready for Pickup',
+            'completed' => 'Completed',
+            'released' => 'Released (Legacy)',
+            'rejected' => 'Rejected',
+            'withdrawn' => 'Withdrawn',
+            default => ucwords(str_replace('_', ' ', $requisition->status)),
+        };
+    }
+
+    private function applyRequisitionStatusFilter(Builder $query, Request $request): void
+    {
+        $group = $request->input('status_group');
+        $status = $request->input('status');
+
+        if ($status) {
+            match ($status) {
+                'pending_dept_head' => $query->whereIn('status', ['pending', 'pending_dept']),
+                'pending_vp_finance' => $query->where('status', 'approved_dept')->where('request_type', 'minor'),
+                'pending_vp_admin' => $query->where('status', 'approved_dept')->where('request_type', 'major'),
+                'pending_provost' => $query->where('status', 'approved_vp')->where('request_type', 'major'),
+                'pending_president' => $query->where('status', 'approved_provost'),
+                'approved_vp_finance' => $query->where('status', 'approved_vp')->where('request_type', 'minor'),
+                'approved_president' => $query->where('status', 'approved_president'),
+                default => $query->where('status', $status),
+            };
+            return;
+        }
+
+        if ($group === 'pending') {
+            $query->where(function (Builder $pending) {
+                $pending->whereIn('status', ['pending', 'pending_dept', 'approved_dept', 'approved_provost'])
+                    ->orWhere(fn (Builder $major) => $major->where('status', 'approved_vp')->where('request_type', 'major'));
+            });
+            return;
+        }
+
+        $query->where(function (Builder $approved) {
+            $approved->where('status', 'approved_president')
+                ->orWhere(fn (Builder $minor) => $minor->where('status', 'approved_vp')->where('request_type', 'minor'));
+        });
     }
 
     private function applyDateRange(Builder|QueryBuilder $query, string|Expression $column, ?Carbon $dateFrom, ?Carbon $dateTo): void

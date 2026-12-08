@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1280" viewBox="0 0 1800 1280" role="img" aria-labelledby="title desc">
+  <title id="title">HTC Supply System Database Context Diagram</title>
+  <desc id="desc">A database-only entity relationship diagram containing sixteen domain entities and their foreign-key relationships.</desc>
+  <defs>
+    <style>
+      text{font-family:Inter,Segoe UI,Arial,sans-serif;fill:#18314f}.title{font-size:34px;font-weight:700}.subtitle{font-size:15px;fill:#52657c}.boundary{fill:#f7faff;stroke:#9bb1ca;stroke-width:2;stroke-dasharray:9 7}.zone{fill:#fff;stroke:#d7e1ed;stroke-width:1.5;rx:16}.zoneTitle{font-size:15px;font-weight:700;letter-spacing:1.2px;fill:#59718d}.card{fill:#fff;stroke:#7894b4;stroke-width:1.5;rx:9;filter:url(#shadow)}.head{fill:#e8f0fa}.name{font-size:15px;font-weight:700}.field{font-size:12px;fill:#344b64}.key{font-weight:700;fill:#176b87}.line{fill:none;stroke:#7089a5;stroke-width:1.8;opacity:.85}.rel{font-size:11px;fill:#52657c;paint-order:stroke;stroke:#f7faff;stroke-width:5;stroke-linejoin:round}.db{font-size:16px;font-weight:700}.dbsub{font-size:12px;fill:#52657c}
+    </style>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#23405e" flood-opacity=".10"/></filter>
+  </defs>
+  <rect width="1800" height="1280" fill="#fff"/>
+  <text x="60" y="62" class="title">HTC Supply System · Database Context</text>
+  <text x="60" y="91" class="subtitle">Domain entities and persisted relationships · schema reconstructed from migrations and models</text>
+
+  <rect x="40" y="120" width="1720" height="1065" rx="24" class="boundary"/>
+  <rect x="70" y="135" width="250" height="56" rx="12" fill="#e7f0fb" stroke="#9bb1ca"/>
+  <text x="88" y="159" class="db">Relational database</text><text x="88" y="178" class="dbsub">MySQL / MariaDB</text>
+
+  <!-- Subject areas -->
+  <rect x="65" y="215" width="800" height="435" class="zone"/>
+  <text x="88" y="245" class="zoneTitle">REQUESTS &amp; APPROVALS</text>
+  <rect x="895" y="215" width="840" height="435" class="zone"/>
+  <text x="918" y="245" class="zoneTitle">CATALOG &amp; INVENTORY</text>
+  <rect x="65" y="680" width="800" height="455" class="zone"/>
+  <text x="88" y="710" class="zoneTitle">ACCOUNTS &amp; ORGANIZATION</text>
+  <rect x="895" y="680" width="840" height="455" class="zone"/>
+  <text x="918" y="710" class="zoneTitle">COMMUNICATION &amp; REFERENCE</text>
+
+  <!-- Relationship connectors (behind entity cards) -->
+  <path class="line" d="M310 355 H350"/><text class="rel" x="312" y="347">submits</text>
+  <path class="line" d="M570 355 H610"/><text class="rel" x="572" y="347">contains</text>
+  <path class="line" d="M710 410 V465"/><text class="rel" x="720" y="442">records</text>
+  <path class="line" d="M480 410 V465"/><text class="rel" x="490" y="442">may have</text>
+  <path class="line" d="M830 355 H875 V292 H930"/><text class="rel" x="842" y="346">supply reference</text>
+  <path class="line" d="M1140 355 H1180"/><text class="rel" x="1142" y="347">offers</text>
+  <path class="line" d="M1300 410 V465"/><text class="rel" x="1310" y="442">contains</text>
+  <path class="line" d="M1430 355 H1470"/><text class="rel" x="1432" y="347">classifies</text>
+  <path class="line" d="M1430 385 H1450 V510 H1470"/><text class="rel" x="1440" y="452">measures</text>
+  <path class="line" d="M1140 555 H1180"/><text class="rel" x="1142" y="547">records</text>
+  <path class="line" d="M310 820 H350"/><text class="rel" x="312" y="812">groups</text>
+  <path class="line" d="M480 790 V410"/><text class="rel" x="490" y="635">acts in</text>
+  <path class="line" d="M570 820 H620 V555 H650"/><text class="rel" x="585" y="810">receives / generates</text>
+  <path class="line" d="M830 820 H930"/><text class="rel" x="845" y="812">associated with</text>
+
+  <!-- cards -->
+  <g transform="translate(90 285)"><rect width="220" height="125" class="card"/><path d="M0 10Q0 0 10 0H210Q220 0 220 10V34H0Z" class="head"/><text x="14" y="23" class="name">USERS</text><text x="14" y="57" class="field"><tspan class="key">PK</tspan> id</text><text x="14" y="77" class="field"><tspan class="key">FK</tspan> department_id</text><text x="14" y="97" class="field">username, email, role</text><text x="14" y="116" class="field">school_id, account_status</text></g>
+  <g transform="translate(350 285)"><rect width="220" height="125" class="card"/><path d="M0 10Q0 0 10 0H210Q220 0 220 10V34H0Z" class="head"/><text x="14" y="23" class="name">REQUISITIONS</text><text x="14" y="57" class="field"><tspan class="key">PK</tspan> id · <tspan class="key">FK</tspan> user_id</text><text x="14" y="77" class="field">tracking_number (unique)</text><text x="14" y="97" class="field">request_type, status</text><text x="14" y="116" class="field">grand_total</text></g>
+  <g transform="translate(610 285)"><rect width="220" height="125" class="card"/><path d="M0 10Q0 0 10 0H210Q220 0 220 10V34H0Z" class="head"/><text x="14" y="23" class="name">REQUISITION_ITEMS</text><text x="14" y="57" class="field"><tspan class="key">PK</tspan> id · <tspan class="key">FK</tspan> requisition_id</text><text x="14" y="77" class="field"><tspan class="key">FK</tspan> supply_id (nullable)</text><text x="14" y="97" class="field">item_name, quantity</text><text x="14" y="116" class="field">unit_price, subtotal</text></g>
+  <g transform="translate(650 465)"><rect width="220" height="125" class="card"/><path d="M0 10Q0 0 10 0H210Q220 0 220 10V34H0Z" class="head"/><text x="14" y="23" class="name">APPROVAL_LOGS</text><text x="14" y="57" class="field"><tspan class="key">PK</tspan> id · <tspan class="key">FK</tspan> requisition_id</text><text x="14" y="77" class="field"><tspan class="key">FK</tspan> acted_by_user_id</text><text x="14" y="97" class="field">action, role</text><text x="14" y="116" class="field">remarks</text></g>
+  <g transform="translate(390 465)"><rect width="220" height="125" class="card"/><path d="M0 10Q0 0 10 0H210Q220 0 220 10V34H0Z" class="head"/><text x="14" y="23" class="name">DIGITAL_SIGNATURES</text><text x="14" y="57" class="field"><tspan class="key">PK</tspan> id</text><text x="14" y="77" class="field"><tspan class="key">FK / UK</tspan> approval_log_id</text><text x="14" y="97" class="field">signature_token (unique)</text><text x="14" y="116" class="field">signer_name, signer_role</text></g>
+
+  <g transform="translate(930 285)"><rect width="210" height="125" class="card"/><path d="M0 10Q0 0 10 0H200Q210 0 210 10V34H0Z" class="head"/><text x="14" y="23" class="name">SUPPLIES</text><text x="14" y="57" class="field"><tspan class="key">PK</tspan> id</text><text x="14" y="77" class="field"><tspan class="key">FK</tspan> category_id, unit_id</text><text x="14" y="97" class="field">item_name (unique)</text><text x="14" y="116" class="field">quantity, unit_price</text></g>
+  <g transform="translate(1180 285)"><rect width="220" height="125" class="card"/><path d="M0 10Q0 0 10 0H210Q220 0 220 10V34H0Z" class="head"/><text x="14" y="23" class="name">SUPPLY_OPTIONS</text><text x="14" y="57" class="field"><tspan class="key">PK</tspan> id · <tspan class="key">FK</tspan> supply_id</text><text x="14" y="77" class="field">name</text><text x="14" y="97" class="field">sort_order</text></g>
+  <g transform="translate(1180 465)"><rect width="220" height="125" class="card"/><path d="M0 10Q0 0 10 0H210Q220 0 220 10V34H0Z" class="head"/><text x="14" y="23" class="name">SUPPLY_OPTION_VALUES</text><text x="14" y="57" class="field"><tspan class="key">PK</tspan> id · <tspan class="key">FK</tspan> option_id</text><text x="14" y="77" class="field">value</text><text x="14" y="97" class="field">sort_order</text></g>
+  <g transform="translate(1470 285)"><rect width="220" height="105" class="card"/><path d="M0 10Q0 0 10 0H210Q220 0 220 10V34H0Z" class="head"/><text x="14" y="23" class="name">SUPPLY_CATEGORIES</text><text x="14" y="62" class="field"><tspan class="key">PK</tspan> id</text><text x="14" y="84" class="field">category_name (unique)</text></g>
+  <g transform="translate(1470 455)"><rect width="220" height="105" class="card"/><path d="M0 10Q0 0 10 0H210Q220 0 220 10V34H0Z" class="head"/><text x="14" y="23" class="name">SUPPLY_UNITS</text><text x="14" y="62" class="field"><tspan class="key">PK</tspan> id</text><text x="14" y="84" class="field">unit_name, abbreviation</text></g>
+  <g transform="translate(930 465)"><rect width="210" height="125" class="card"/><path d="M0 10Q0 0 10 0H200Q210 0 210 10V34H0Z" class="head"/><text x="14" y="23" class="name">SUPPLY_INVENTORY_LOGS</text><text x="14" y="57" class="field"><tspan class="key">PK</tspan> id · <tspan class="key">FK</tspan> supply_id</text><text x="14" y="77" class="field"><tspan class="key">FK</tspan> user_id, requisition_id</text><text x="14" y="97" class="field">transaction_type</text><text x="14" y="116" class="field">quantity_change, balance_after</text></g>
+
+  <g transform="translate(90 755)"><rect width="220" height="125" class="card"/><path d="M0 10Q0 0 10 0H210Q220 0 220 10V34H0Z" class="head"/><text x="14" y="23" class="name">DEPARTMENTS</text><text x="14" y="57" class="field"><tspan class="key">PK</tspan> id</text><text x="14" y="77" class="field">dept_code (unique)</text><text x="14" y="97" class="field">dept_name</text><text x="14" y="116" class="field">description</text></g>
+  <g transform="translate(350 755)"><rect width="220" height="125" class="card"/><path d="M0 10Q0 0 10 0H210Q220 0 220 10V34H0Z" class="head"/><text x="14" y="23" class="name">USERS · relationship hub</text><text x="14" y="57" class="field"><tspan class="key">PK</tspan> id</text><text x="14" y="77" class="field"><tspan class="key">FK</tspan> department_id</text><text x="14" y="97" class="field">username, email (unique)</text><text x="14" y="116" class="field">role, account_status</text></g>
+  <text x="90" y="930" class="subtitle">Users are referenced by requisitions, approvals, inventory activity, notifications, and logs.</text>
+  <text x="90" y="957" class="subtitle">Users is shown once as a relationship hub; it is a single database entity.</text>
+
+  <g transform="translate(930 755)"><rect width="230" height="125" class="card"/><path d="M0 10Q0 0 10 0H220Q230 0 230 10V34H0Z" class="head"/><text x="14" y="23" class="name">NOTIFICATIONS</text><text x="14" y="57" class="field"><tspan class="key">PK</tspan> id · <tspan class="key">FK</tspan> user_id</text><text x="14" y="77" class="field">event_type, is_read</text><text x="14" y="97" class="field">action_type + action_id*</text><text x="14" y="116" class="field">title, message</text></g>
+  <g transform="translate(1200 755)"><rect width="230" height="125" class="card"/><path d="M0 10Q0 0 10 0H220Q230 0 230 10V34H0Z" class="head"/><text x="14" y="23" class="name">USER_ACTIVITY_LOGS</text><text x="14" y="57" class="field"><tspan class="key">PK</tspan> id · <tspan class="key">FK</tspan> user_id</text><text x="14" y="77" class="field">action, ip_address</text><text x="14" y="97" class="field">user_agent</text></g>
+  <g transform="translate(1470 755)"><rect width="220" height="125" class="card"/><path d="M0 10Q0 0 10 0H210Q220 0 220 10V34H0Z" class="head"/><text x="14" y="23" class="name">EMAIL_LOGS</text><text x="14" y="57" class="field"><tspan class="key">PK</tspan> id · <tspan class="key">FK</tspan> user_id</text><text x="14" y="77" class="field">recipient_email, subject</text><text x="14" y="97" class="field">status, sent_at</text></g>
+  <g transform="translate(930 950)"><rect width="230" height="125" class="card"/><path d="M0 10Q0 0 10 0H220Q230 0 230 10V34H0Z" class="head"/><text x="14" y="23" class="name">INSTITUTIONAL_HOLIDAYS</text><text x="14" y="57" class="field"><tspan class="key">PK</tspan> id</text><text x="14" y="77" class="field">holiday_date (unique)</text><text x="14" y="97" class="field">name</text></g>
+
+  <rect x="65" y="1150" width="1670" height="1" fill="#d7e1ed"/>
+  <text x="70" y="1177" class="subtitle">PK primary key · FK foreign key · UK unique constraint · * action_type/action_id is an application reference, not a database-enforced foreign key.</text>
+  <text x="70" y="1204" class="subtitle">Framework infrastructure tables are omitted. Relationship lines summarize the current domain ERD.</text>
+</svg>

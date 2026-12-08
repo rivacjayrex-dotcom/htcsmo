@@ -43,7 +43,7 @@
         .data-table thead { display: table-header-group; }
         .data-table tr { page-break-inside: avoid; }
         .data-table th { padding: 4px 3px; border: 1px solid #b9c8be; color: #fff; background: #315f43; font-size: 5.2px; font-weight: bold; letter-spacing: .15px; text-align: left; text-transform: uppercase; vertical-align: middle; }
-        .data-table td { padding: 3.5px 3px; border: 1px solid #d6dfd9; color: #344139; font-size: 5.7px; vertical-align: top; overflow-wrap: anywhere; }
+        .data-table td { padding: 3.5px 3px; border: 1px solid #d6dfd9; color: #344139; font-size: 5.7px; vertical-align: top; overflow-wrap: normal; word-break: normal; hyphens: none; }
         .data-table tbody tr:nth-child(even) td { background: #f7f9f8; }
         .data-table tfoot td { padding: 4px; border: 1px solid #b9c7be; background: #edf3ef; font-weight: bold; }
         .item-name { color: #26372d; font-weight: bold; }

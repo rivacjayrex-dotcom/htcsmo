@@ -1,5 +1,5 @@
 <x-app-layout>
-    <x-slot name="header">{{ __('Manage Stock') }}</x-slot>
+    <x-slot name="header">{{ __('Manage Supply') }}</x-slot>
 
     @php
         $totalItems = $supplies->count();
@@ -24,7 +24,7 @@
 
         <div class="inventory-page-header">
             <div>
-                <h3>Manage institutional stock</h3>
+                <h3>Manage Supply</h3>
             </div>
             <a href="{{ route('inventory.create') }}" class="btn btn-htc inventory-add-btn"><i data-lucide="plus"></i> Register new item</a>
         </div>
@@ -152,8 +152,7 @@
         <section class="catalog-section" id="stock-catalog">
             <div class="catalog-controls">
                 <div>
-                    <h5>Stock catalog</h5>
-                    <p>One row per product. Choose a variant to view its stock and price. Edit opens all variants.</p>
+                    <h5>Supply Catalog</h5>
                 </div>
                 <form id="inventoryFilters" class="inventory-filters" method="GET" action="{{ route('inventory.index') }}#inventory-results" data-dynamic-search data-filter-target="#inventory-results">
                     <input type="hidden" name="forecast_period" value="{{ $forecast['period'] }}">

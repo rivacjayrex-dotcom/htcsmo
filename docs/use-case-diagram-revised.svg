@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1280" viewBox="0 0 1800 1280" role="img" aria-labelledby="title desc">
+  <title id="title">Revised use case diagram — Supply Management Office Request Tracking System</title>
+  <desc id="desc">Use case diagram based on the project implementation. It shows requestors, authorized signatories, and SMO In-Charge with account access, requisition approval, and fulfillment capabilities.</desc>
+  <defs>
+    <style>
+      text{font-family:Arial,Helvetica,sans-serif;fill:#172334}.title{font-size:30px;font-weight:700}.subtitle{font-size:15px;fill:#536273}.section{font-size:18px;font-weight:700;fill:#24445f}.uc{fill:#fff;stroke:#54718a;stroke-width:1.8}.ucText{font-size:15px;text-anchor:middle}.small{font-size:13px;fill:#425466}.actor{stroke:#263b50;stroke-width:2.5;fill:none;stroke-linecap:round}.actorText{font-size:15px;font-weight:700;text-anchor:middle}.link{stroke:#243b52;stroke-width:2.8;fill:none;stroke-linecap:round;opacity:.9}.relation{stroke:#8b3f68;stroke-width:2;fill:none;stroke-dasharray:7 5;stroke-linejoin:round}.relationLabel{font-size:12px;font-weight:700;fill:#71304f;text-anchor:middle;paint-order:stroke;stroke:#f7fafc;stroke-width:5px;stroke-linejoin:round}.box{fill:#f7fafc;fill-opacity:.28;stroke:#b7c6d3;stroke-width:1.5}.boundary{fill:#fff;stroke:#24384b;stroke-width:2.5}.tag{font-size:12px;font-weight:700;fill:#fff;text-anchor:middle}.note{fill:#fff8e7;stroke:#d4a94d;stroke-width:1.4}.noteText{font-size:13px;fill:#5c4a22}
+    </style>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#718399"/></marker>
+    <marker id="dependency" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#8b3f68" stroke-width="1.6"/></marker>
+  </defs>
+  <rect width="1800" height="1280" fill="#eef3f7"/>
+  <text x="900" y="42" class="title" text-anchor="middle">Supply Management Office Request Tracking System</text>
+  <text x="900" y="68" class="subtitle" text-anchor="middle">Revised use case diagram · aligned to implemented roles and workflows</text>
+
+  <!-- System boundary -->
+  <rect x="230" y="95" width="1335" height="1125" rx="14" class="boundary"/>
+  <rect x="250" y="112" width="1295" height="48" rx="8" fill="#e8f0f6"/>
+  <text x="270" y="143" class="section">Account access and shared workspace</text>
+
+  <!-- Actor associations (drawn behind use cases) -->
+  <g class="link">
+    <!-- requestor -->
+    <path d="M174 283 L300 220"/><path d="M174 283 L460 220"/><path d="M174 283 L620 220"/><path d="M174 283 L780 220"/>
+    <path d="M174 283 L385 405"/><path d="M174 283 L565 405"/><path d="M174 283 L745 405"/><path d="M174 283 L925 405"/>
+    <!-- signatory -->
+    <path d="M1645 360 L350 220"/><path d="M1645 360 L670 220"/><path d="M1645 360 L830 220"/><path d="M1645 360 L1150 220"/><path d="M1645 360 L1370 220"/>
+    <path d="M1645 360 L1160 405"/><path d="M1645 360 L1370 405"/><path d="M1645 360 L410 605"/><path d="M1645 360 L650 605"/><path d="M1645 360 L1160 605"/>
+    <!-- smo -->
+    <path d="M1645 865 L350 220"/><path d="M1645 865 L670 220"/><path d="M1645 865 L830 220"/><path d="M1645 865 L1150 220"/><path d="M1645 865 L1370 220"/>
+    <path d="M1645 865 L1160 605"/><path d="M1645 865 L1390 605"/>
+    <path d="M1645 865 L410 855"/><path d="M1645 865 L610 855"/><path d="M1645 865 L810 855"/><path d="M1645 865 L1010 855"/><path d="M1645 865 L1210 855"/><path d="M1645 865 L1410 855"/><path d="M1645 865 L610 923"/><path d="M1645 865 L1010 923"/>
+  </g>
+
+  <!-- Actors -->
+  <g class="actor">
+    <circle cx="115" cy="225" r="15"/><path d="M115 240 L115 290 M88 258 L142 258 M115 290 L92 324 M115 290 L138 324"/>
+    <circle cx="1680" cy="300" r="15"/><path d="M1680 315 L1680 365 M1653 333 L1707 333 M1680 365 L1657 399 M1680 365 L1703 399"/>
+    <circle cx="1680" cy="805" r="15"/><path d="M1680 820 L1680 870 M1653 838 L1707 838 M1680 870 L1657 904 M1680 870 L1703 904"/>
+  </g>
+  <text x="115" y="348" class="actorText">Employee / Requestor</text>
+  <text x="1680" y="424" class="actorText">Authorized Signatory</text>
+  <text x="1680" y="444" class="small" text-anchor="middle">(roles listed below)</text>
+  <text x="1680" y="929" class="actorText">SMO In-Charge</text>
+
+  <!-- Shared workspace -->
+  <g>
+    <ellipse cx="350" cy="220" rx="78" ry="31" class="uc"/><text x="350" y="225" class="ucText">Log in</text>
+    <ellipse cx="510" cy="220" rx="78" ry="31" class="uc"/><text x="510" y="216" class="ucText"><tspan x="510">Register account</tspan><tspan x="510" dy="18">(School ID format check)</tspan></text>
+    <ellipse cx="670" cy="220" rx="78" ry="31" class="uc"/><text x="670" y="225" class="ucText">View dashboard</text>
+    <ellipse cx="830" cy="220" rx="78" ry="31" class="uc"/><text x="830" y="225" class="ucText">View notifications</text>
+    <ellipse cx="1150" cy="220" rx="90" ry="31" class="uc"/><text x="1150" y="225" class="ucText">Manage profile</text>
+    <ellipse cx="1370" cy="220" rx="78" ry="31" class="uc"/><text x="1370" y="225" class="ucText">Log out</text>
+    <rect x="980" y="267" width="480" height="42" rx="8" class="note"/>
+    <text x="1220" y="285" class="noteText" text-anchor="middle"><tspan x="1220">New registrations are pending until SMO reviews and activates</tspan><tspan x="1220" dy="16">the account; the form checks ID format and uniqueness.</tspan></text>
+  </g>
+
+  <!-- Requestor -->
+  <rect x="250" y="325" width="1295" height="193" rx="12" class="box"/>
+  <text x="270" y="352" class="section">Requisition workspace</text>
+  <g>
+    <ellipse cx="385" cy="405" rx="100" ry="34" class="uc"/><text x="385" y="410" class="ucText">Create requisition</text>
+    <ellipse cx="565" cy="405" rx="100" ry="34" class="uc"/><text x="565" y="410" class="ucText">View own requests</text>
+    <ellipse cx="745" cy="405" rx="100" ry="34" class="uc"/><text x="745" y="401" class="ucText"><tspan x="745">Edit / withdraw</tspan><tspan x="745" dy="18">pending request</tspan></text>
+    <ellipse cx="925" cy="405" rx="100" ry="34" class="uc"/><text x="925" y="410" class="ucText">View request history</text>
+    <ellipse cx="1160" cy="405" rx="100" ry="34" class="uc"/><text x="1160" y="410" class="ucText">Review assigned requests</text>
+    <ellipse cx="1370" cy="405" rx="100" ry="34" class="uc"/><text x="1370" y="401" class="ucText"><tspan x="1370">Approve / reject /</tspan><tspan x="1370" dy="18">request clarification</tspan></text>
+    <path d="M745 439 L745 457 L565 457 L565 439" class="relation" marker-end="url(#dependency)"/>
+    <text x="655" y="451" class="relationLabel">&lt;&lt;extend&gt;&gt; [request is pending]</text>
+    <text x="270" y="503" class="small">Requestors can view details, status, history, and download a requisition PDF. Only pending requests can be edited or withdrawn.</text>
+  </g>
+
+  <!-- Approval workflow -->
+  <rect x="250" y="520" width="1295" height="190" rx="12" class="box"/>
+  <text x="270" y="548" class="section">Approval routing</text>
+  <g>
+    <ellipse cx="410" cy="605" rx="125" ry="36" class="uc"/><text x="410" y="601" class="ucText"><tspan x="410">Review request and</tspan><tspan x="410" dy="18">record remarks</tspan></text>
+    <ellipse cx="650" cy="605" rx="125" ry="36" class="uc"/><text x="650" y="601" class="ucText"><tspan x="650">Advance to next</tspan><tspan x="650" dy="18">approval stage</tspan></text>
+    <ellipse cx="890" cy="605" rx="125" ry="36" class="uc"/><text x="890" y="601" class="ucText"><tspan x="890">Notify requestor and</tspan><tspan x="890" dy="18">next responsible role</tspan></text>
+    <ellipse cx="1160" cy="605" rx="120" ry="36" class="uc"/><text x="1160" y="601" class="ucText"><tspan x="1160">Review approval</tspan><tspan x="1160" dy="18">queue / deadlines</tspan></text>
+    <ellipse cx="1390" cy="605" rx="105" ry="36" class="uc"/><text x="1390" y="601" class="ucText"><tspan x="1390">Manage account</tspan><tspan x="1390" dy="18">access (SMO)</tspan></text>
+    <rect x="285" y="653" width="920" height="40" rx="8" class="note"/>
+    <text x="745" y="670" class="noteText" text-anchor="middle"><tspan x="745">Minor: Department Head → VP Finance → SMO fulfillment</tspan><tspan x="745" dy="16">Major: Department Head → VP Administration → Provost → President → SMO fulfillment</tspan></text>
+    <text x="1230" y="676" class="small">Signatory roles: Dept Head, VP Finance, VP Administration, Provost, President</text>
+  </g>
+
+  <!-- SMO fulfillment -->
+  <rect x="250" y="730" width="1295" height="235" rx="12" class="box"/>
+  <text x="270" y="758" class="section">SMO fulfillment and administration</text>
+  <g>
+    <ellipse cx="410" cy="855" rx="100" ry="36" class="uc"/><text x="410" y="851" class="ucText"><tspan x="410">View fulfillment</tspan><tspan x="410" dy="18">queue</tspan></text>
+    <ellipse cx="610" cy="855" rx="100" ry="36" class="uc"/><text x="610" y="851" class="ucText"><tspan x="610">Start request</tspan><tspan x="610" dy="18">processing</tspan></text>
+    <ellipse cx="810" cy="855" rx="100" ry="36" class="uc"/><text x="810" y="851" class="ucText"><tspan x="810">Mark ready</tspan><tspan x="810" dy="18">for pickup</tspan></text>
+    <ellipse cx="1010" cy="855" rx="100" ry="36" class="uc"/><text x="1010" y="851" class="ucText"><tspan x="1010">Complete request</tspan><tspan x="1010" dy="18">after handover</tspan></text>
+    <ellipse cx="1210" cy="855" rx="100" ry="36" class="uc"/><text x="1210" y="851" class="ucText"><tspan x="1210">Manage inventory</tspan><tspan x="1210" dy="18">and stock</tspan></text>
+    <ellipse cx="1410" cy="855" rx="100" ry="36" class="uc"/><text x="1410" y="851" class="ucText"><tspan x="1410">Manage departments</tspan><tspan x="1410" dy="18">and user accounts</tspan></text>
+    <ellipse cx="610" cy="923" rx="100" ry="28" class="uc"/><text x="610" y="928" class="ucText">View reports / analytics</text>
+    <ellipse cx="1010" cy="923" rx="100" ry="28" class="uc"/><text x="1010" y="928" class="ucText">View institutional archive</text>
+    <text x="270" y="954" class="small">Inventory includes creating, editing, and removing supply records. Inventory is adjusted when SMO marks a request ready for pickup.</text>
+  </g>
+
+  <!-- Simple relationship notes rather than misleading include/extend arrows -->
+  <rect x="250" y="985" width="1295" height="190" rx="12" fill="#f2f7fb" stroke="#c6d4df" stroke-width="1.5"/>
+  <text x="275" y="1018" class="section">Workflow notes</text>
+  <circle cx="282" cy="1053" r="4" fill="#356b8c"/><text x="298" y="1058" class="small">Request creation starts the approval route; approval is performed later by the assigned signatory.</text>
+  <circle cx="282" cy="1084" r="4" fill="#356b8c"/><text x="298" y="1089" class="small">A reviewer may approve, reject, or request clarification. Approval moves the request to its next route stage.</text>
+  <circle cx="282" cy="1115" r="4" fill="#356b8c"/><text x="298" y="1120" class="small">SMO begins fulfillment only after required approvals; it records processing, pickup readiness, and completion separately.</text>
+  <circle cx="282" cy="1146" r="4" fill="#356b8c"/><text x="298" y="1151" class="small">All signed-in roles use the shared account workspace. SMO alone manages inventory, departments, pending access, reports, and institutional archive.</text>
+</svg>

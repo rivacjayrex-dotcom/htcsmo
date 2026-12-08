@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="1320" viewBox="0 0 2000 1320" role="img" aria-labelledby="title desc">
+<title id="title">Arranged Level 1 Data Flow Diagram</title>
+<desc id="desc">A revised Level 1 DFD arranged like the supplied reference, with eight processes and five logical data stores mapped to the fifteen ERD tables.</desc>
+<defs>
+  <marker id="arrow" markerWidth="12" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#151515"/></marker>
+  <style>
+    text{font-family:Arial,Helvetica,sans-serif;fill:#151515}.title{font-size:30px;font-weight:700}.subtitle{font-size:19px}.entity{fill:#fff;stroke:#151515;stroke-width:2.5}.shadow{fill:#151515}.process{fill:#fff;stroke:#151515;stroke-width:2.5}.storeline{fill:none;stroke:#151515;stroke-width:2.5}.flow{fill:none;stroke:#151515;stroke-width:2.2;marker-end:url(#arrow)}.label{font-size:16px;font-weight:600;paint-order:stroke;stroke:#fff;stroke-width:6px;stroke-linejoin:round}.entitylabel{font-size:19px;font-weight:700}.processnum{font-size:18px;font-weight:700}.processtitle{font-size:19px;font-weight:700}.storeref{font-size:18px;font-weight:700}.storename{font-size:16px;font-weight:700}.note{font-size:15px;fill:#4b5563}
+  </style>
+</defs>
+<rect width="2000" height="1320" fill="#fff"/>
+<text x="1000" y="43" text-anchor="middle" class="title">Figure 3. Level 1 Data Flow Diagram</text>
+<text x="1000" y="73" text-anchor="middle" class="subtitle">Supply Management Office Request Tracking and Inventory System</text>
+
+<!-- Data flows: routes follow the reference's left-to-right and top-to-bottom grouping. -->
+<!-- Requestor / employee flows -->
+<path class="flow" d="M700 98 H610 V465 H365"/><text class="label" x="485" y="295" text-anchor="middle">Supply request details</text>
+<path class="flow" d="M260 500 H220 V160 H695 V112"/><text class="label" x="440" y="150" text-anchor="middle">Submission confirmation</text>
+<path class="flow" d="M695 88 H55 V250 H80"/><text class="label" x="350" y="81" text-anchor="middle">Request ID / status lookup</text>
+<path class="flow" d="M80 280 H45 V175 H695 V105"/><text class="label" x="360" y="165" text-anchor="middle">Current request status</text>
+<path class="flow" d="M1180 830 V780 H30 V340 H185 V325"/><text class="label" x="510" y="768" text-anchor="middle">Current request status and progress</text>
+<path class="flow" d="M790 153 V340"/><text class="label" x="840" y="250" text-anchor="middle">Employee login credentials</text>
+<path class="flow" d="M740 340 V300 H745 V153"/><text class="label" x="680" y="260" text-anchor="middle">Authentication result</text>
+<path class="flow" d="M955 98 H1190 V135 H1340"/><text class="label" x="1160" y="91" text-anchor="middle">Registration details</text>
+<path class="flow" d="M1340 185 H1230 V215 H955 V120"/><text class="label" x="1150" y="208" text-anchor="middle">Registration result</text>
+<path class="flow" d="M955 130 H1015 V460 H1060"/><text class="label" x="1000" y="410" text-anchor="middle">Modified request details</text>
+
+<!-- Account stores and authentication -->
+<path class="flow" d="M1570 145 H1600"/><text class="label" x="1585" y="128" text-anchor="middle">New account record</text>
+<path class="flow" d="M1600 195 H1570"/><text class="label" x="1585" y="218" text-anchor="middle">Account information</text>
+<path class="flow" d="M900 375 H960 V230 H1000"/><text class="label" x="955" y="315" text-anchor="middle">Account lookup</text>
+<path class="flow" d="M1000 210 H940 V405 H900"/><text class="label" x="955" y="430" text-anchor="middle">Credential, role and access data</text>
+<path class="flow" d="M900 425 H945 V335 H1000"/><text class="label" x="965" y="365" text-anchor="middle">Login activity record</text>
+
+<!-- Signatory approval flows -->
+<path class="flow" d="M700 650 V610 H830 V450"/><text class="label" x="760" y="605" text-anchor="middle">Signatory login credentials</text>
+<path class="flow" d="M760 450 V600 H740 V650"/><text class="label" x="690" y="610" text-anchor="middle">Authentication result</text>
+<path class="flow" d="M1650 850 V810 H930 V430 H900"/><text class="label" x="1210" y="800" text-anchor="middle">SMO login credentials</text>
+<path class="flow" d="M900 420 H940 V790 H1550 V850"/><text class="label" x="1210" y="780" text-anchor="middle">Authentication result</text>
+<path class="flow" d="M780 840 V790 H850 V685 H780"/><text class="label" x="875" y="778" text-anchor="middle">Pending requests and review details</text>
+<path class="flow" d="M650 700 H560 V860 H650"/><text class="label" x="560" y="805" text-anchor="middle">Approval decision and remarks</text>
+
+<!-- Request workflow store -->
+<path class="flow" d="M475 550 H520 V770 H1000 V850 H1030"/><text class="label" x="740" y="758" text-anchor="middle">New requisition and items</text>
+<path class="flow" d="M895 870 H1030"/><text class="label" x="965" y="852" text-anchor="middle">Approval decisions and remarks</text>
+<path class="flow" d="M1030 900 H895"/><text class="label" x="965" y="925" text-anchor="middle">Request status and approval history</text>
+<path class="flow" d="M1030 850 H990 V520 H1290"/><text class="label" x="1100" y="540" text-anchor="middle">Fully approved request data</text>
+<path class="flow" d="M1290 555 H1260 V930 H1030"/><text class="label" x="1260" y="750" text-anchor="middle">Validation status and remarks</text>
+<path class="flow" d="M1330 850 H1460 V560 H1490"/><text class="label" x="1420" y="545" text-anchor="middle">Requests eligible for fulfillment</text>
+<path class="flow" d="M1490 610 H1450 V930 H1330"/><text class="label" x="1400" y="780" text-anchor="middle">Fulfillment and release status</text>
+<path class="flow" d="M185 325 V1010 H1000 V920 H1030"/><text class="label" x="535" y="998" text-anchor="middle">Status lookup criteria</text>
+
+<!-- SMO validation and fulfillment -->
+<path class="flow" d="M1480 850 H1410 V540 H1290"/><text class="label" x="1430" y="650" text-anchor="middle">Validation decision and remarks</text>
+<path class="flow" d="M1290 500 H1380 V900 H1480"/><text class="label" x="1380" y="720" text-anchor="middle">Approved requests for validation</text>
+<path class="flow" d="M1630 850 V640"/><text class="label" x="1680" y="745" text-anchor="middle">Fulfillment details / stock adjustments</text>
+<path class="flow" d="M1510 640 V770 H1480 V880"/><text class="label" x="1500" y="740" text-anchor="middle">Processing confirmation</text>
+<path class="flow" d="M1720 600 H1730 V680 H1740"/><text class="label" x="1800" y="650" text-anchor="middle">Stock changes</text>
+<path class="flow" d="M1740 710 H1730 V625 H1720"/><text class="label" x="1800" y="740" text-anchor="middle">Current inventory data</text>
+
+<!-- Notifications -->
+<path class="flow" d="M1900 160 H1950 V1040 H1320 V1080"/><text class="label" x="1670" y="1028" text-anchor="middle">Recipient account data</text>
+<path class="flow" d="M1180 935 V1030 H1160 V1080"/><text class="label" x="1245" y="1018" text-anchor="middle">Request status and deadline data</text>
+<path class="flow" d="M1360 1080 V1030 H1630 V940"/><text class="label" x="1500" y="1018" text-anchor="middle">SMO deadline / action alerts</text>
+<path class="flow" d="M1370 1080 H1980 V80 H980 V110 H955"/><text class="label" x="1710" y="98" text-anchor="middle">Requestor status notifications</text>
+<path class="flow" d="M1100 1160 H970 V1200 H510 V700"/><text class="label" x="760" y="1192" text-anchor="middle">Signatory action notifications</text>
+<path class="flow" d="M1370 1160 H1510"/><text class="label" x="1440" y="1145" text-anchor="middle">Notification / email records</text>
+
+<!-- External entities -->
+<g aria-label="Employee / Requestor">
+  <rect class="shadow" x="710" y="72" width="260" height="95" rx="4"/>
+  <rect class="entity" x="695" y="58" width="260" height="95" rx="4"/>
+  <text class="entitylabel" x="825" y="98" text-anchor="middle">EMPLOYEE /</text><text class="entitylabel" x="825" y="124" text-anchor="middle">REQUESTOR</text>
+</g>
+<g aria-label="Authorized signatory">
+  <rect class="shadow" x="525" y="665" width="270" height="95" rx="4"/>
+  <rect class="entity" x="510" y="650" width="270" height="95" rx="4"/>
+  <text class="entitylabel" x="645" y="687" text-anchor="middle">AUTHORIZED</text><text class="entitylabel" x="645" y="714" text-anchor="middle">SIGNATORY / SCHOOL ADMIN</text>
+</g>
+<g aria-label="SMO In-Charge">
+  <rect class="shadow" x="1495" y="865" width="250" height="90" rx="4"/>
+  <rect class="entity" x="1480" y="850" width="250" height="90" rx="4"/>
+  <text class="entitylabel" x="1605" y="903" text-anchor="middle">SMO IN-CHARGE</text>
+</g>
+
+<!-- Processes -->
+<g><rect class="process" x="80" y="220" width="210" height="105" rx="15"/><path d="M80 255 H290" class="storeline"/><text class="processnum" x="185" y="244" text-anchor="middle">7.0</text><text class="processtitle" x="185" y="294" text-anchor="middle">Track Request Status</text></g>
+<g><rect class="process" x="255" y="465" width="220" height="110" rx="15"/><path d="M255 500 H475" class="storeline"/><text class="processnum" x="365" y="489" text-anchor="middle">3.0</text><text class="processtitle" x="365" y="540" text-anchor="middle">Submit Supply Request</text></g>
+<g><rect class="process" x="670" y="340" width="230" height="110" rx="15"/><path d="M670 375 H900" class="storeline"/><text class="processnum" x="785" y="364" text-anchor="middle">2.0</text><text class="processtitle" x="785" y="415" text-anchor="middle">Authenticate Account</text></g>
+<g><rect class="process" x="1340" y="100" width="230" height="100" rx="15"/><path d="M1340 134 H1570" class="storeline"/><text class="processnum" x="1455" y="124" text-anchor="middle">1.0</text><text class="processtitle" x="1455" y="171" text-anchor="middle">Register Account</text></g>
+<g><rect class="process" x="650" y="840" width="245" height="115" rx="15"/><path d="M650 877 H895" class="storeline"/><text class="processnum" x="772" y="866" text-anchor="middle">4.0</text><text class="processtitle" x="772" y="922" text-anchor="middle">Approve Request</text></g>
+<g><rect class="process" x="1060" y="470" width="230" height="110" rx="15"/><path d="M1060 505 H1290" class="storeline"/><text class="processnum" x="1175" y="494" text-anchor="middle">5.0</text><text class="processtitle" x="1175" y="545" text-anchor="middle">Validate Request</text></g>
+<g><rect class="process" x="1490" y="530" width="230" height="110" rx="15"/><path d="M1490 565 H1720" class="storeline"/><text class="processnum" x="1605" y="554" text-anchor="middle">6.0</text><text class="processtitle" x="1605" y="605" text-anchor="middle">Manage Supply</text></g>
+<g><rect class="process" x="1100" y="1080" width="270" height="110" rx="15"/><path d="M1100 1115 H1370" class="storeline"/><text class="processnum" x="1235" y="1104" text-anchor="middle">8.0</text><text class="processtitle" x="1235" y="1155" text-anchor="middle">Send Notification</text></g>
+
+<!-- Logical data stores (table mapping is in the accompanying review notes). -->
+<g><path class="storeline" d="M1600 120 H1900 M1600 195 H1900 M1655 120 V195"/><text class="storeref" x="1627" y="164" text-anchor="middle">D1</text><text class="storename" x="1775" y="164" text-anchor="middle">Accounts &amp; Departments</text></g>
+<g><path class="storeline" d="M1000 175 H1300 M1000 230 H1300 M1055 175 V230"/><text class="storeref" x="1027" y="209" text-anchor="middle">D1</text><text class="storename" x="1177" y="209" text-anchor="middle">Accounts &amp; Departments</text></g>
+<g><path class="storeline" d="M1000 285 H1300 M1000 340 H1300 M1055 285 V340"/><text class="storeref" x="1027" y="319" text-anchor="middle">D5</text><text class="storename" x="1177" y="319" text-anchor="middle">User Activity Audit</text></g>
+<g><path class="storeline" d="M1030 830 H1330 M1030 935 H1330 M1085 830 V935"/><text class="storeref" x="1057" y="888" text-anchor="middle">D2</text><text class="storename" x="1207" y="875" text-anchor="middle">Requisitions &amp;</text><text class="storename" x="1207" y="899" text-anchor="middle">Approvals</text></g>
+<g><path class="storeline" d="M1740 660 H1970 M1740 735 H1970 M1795 660 V735"/><text class="storeref" x="1767" y="704" text-anchor="middle">D3</text><text class="storename" x="1882" y="694" text-anchor="middle">Inventory Catalog</text><text class="storename" x="1882" y="718" text-anchor="middle">&amp; Transactions</text></g>
+<g><path class="storeline" d="M1510 1100 H1800 M1510 1180 H1800 M1565 1100 V1180"/><text class="storeref" x="1537" y="1146" text-anchor="middle">D4</text><text class="storename" x="1682" y="1134" text-anchor="middle">Notifications &amp;</text><text class="storename" x="1682" y="1158" text-anchor="middle">Email Logs</text></g>
+
+<text class="note" x="1000" y="1275" text-anchor="middle">Repeated D1 symbols are the same logical store. See the review notes for the complete mapping of all 15 ERD tables to D1-D5.</text>
+</svg>

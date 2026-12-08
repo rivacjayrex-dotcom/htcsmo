@@ -18,11 +18,6 @@
     @endphp
 
     <div class="analytics-page" data-filter-workspace="analytics">
-        <header class="analytics-header">
-            <div>><h1>Operational Analytics</h1><p>A clear view of request fulfillment and supply usage.</p></div>
-            <a class="analytics-button is-primary" data-filter-region="report-action" href="{{ $reportLink(['report_type' => 'requisitions', 'date_basis' => 'fulfilled']) }}"><i data-lucide="file-chart-column" aria-hidden="true"></i> Open Report Center <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
-        </header>
-
         <section class="analytics-toolbar" aria-label="Reporting period filters">
             <div class="analytics-toolbar-title"><i data-lucide="calendar-days" aria-hidden="true"></i><span>Reporting period</span></div>
             <form id="analyticsFilters" method="GET" action="{{ route('admin.reports.index') }}#analytics-results" class="analytics-period-form" data-dynamic-search>

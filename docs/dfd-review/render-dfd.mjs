@@ -58,8 +58,8 @@ try {
     assert.ok(graph.flows.some(f=>f.from===p.id),p.id+' has output');
     assert.ok(graph.flows.some(f=>f.to===p.id),p.id+' has input');
   }
-  assert.equal(new Set(graph.nodes.filter(n=>n.type==='store').map(n=>n.ref)).size,3);
-  console.log(JSON.stringify({checks,processes:8,logicalStores:3,dataFlows:graph.flows.length,outputs:['PNG (3000 x 2200)','A3 landscape PDF','SVG','editable diagrams.net file']}));
+  assert.equal(new Set(graph.nodes.filter(n=>n.type==='store').map(n=>n.ref)).size,5);
+  console.log(JSON.stringify({checks,processes:8,logicalStores:5,dataFlows:graph.flows.length,outputs:['PNG (3000 x 2200)','A3 landscape PDF','SVG','editable diagrams.net file']}));
 } finally {
   ws?.close();child.kill();
 }

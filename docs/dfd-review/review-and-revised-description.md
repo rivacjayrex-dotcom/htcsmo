@@ -1,6 +1,6 @@
 # Figure 3. Level 1 Data Flow Diagram
 
-The corrected diagram retains the eight processes and three logical data stores in the supplied design. Final validation is assigned to the **SMO In-Charge**, as confirmed by the project owner. Repeated entities and stores in the drawing represent the same roles and repositories, rather than separate databases.
+The corrected diagram retains eight processes and groups the ERD's 15 tables into five logical data stores. Final validation is assigned to the **SMO In-Charge**, as confirmed by the project owner. Repeated entities and stores in the drawing represent the same roles and repositories, rather than separate databases.
 
 ## Review of the supplied diagram
 
@@ -22,27 +22,41 @@ This review does **not** claim that the original has a direct external-entity-to
 
 **Figure 3. Level 1 Data Flow Diagram**
 
-The Level 1 Data Flow Diagram in Figure 3 illustrates the movement of data among the system's external entities, eight processes, and three logical data stores: Accounts (D1), Supply Requests (D2), and Inventory (D3). The external roles include requestors, authorized signatories or school administrators, and the SMO In-Charge. Repeated symbols represent the same entities and data stores and are used to improve readability.
+The Level 1 Data Flow Diagram in Figure 3 illustrates the movement of data among the system's external entities, eight processes, and five logical data stores: Accounts and Departments (D1), Requisitions and Approvals (D2), Inventory Catalog and Transactions (D3), Notifications and Email Logs (D4), and User Activity Audit (D5). The external roles include requestors, authorized signatories or school administrators, and the SMO In-Charge. Repeated symbols represent the same entities and data stores and are used to improve readability.
 
-In Register Account (1.0), a requestor provides personal information and registration details. The system checks existing account information, stores the new account record in Accounts (D1), and returns the registration result. In Authenticate Account (2.0), requestors, signatories, and the SMO In-Charge submit their login credentials. The process retrieves the corresponding credentials, role, and account status from D1 and returns an authentication result. Access depends on successful authentication and the user's account permissions.
+In Register Account (1.0), a requestor provides personal information and registration details. The system checks existing account information, stores the new account record in Accounts and Departments (D1), and returns the registration result. In Authenticate Account (2.0), requestors, signatories, and the SMO In-Charge submit their login credentials. The process retrieves the corresponding credentials, role, and account status from D1, records the login activity in User Activity Audit (D5), and returns an authentication result. Access depends on successful authentication and the user's account permissions.
 
-In Submit Supply Request (3.0), a requestor or authorized administrator submits the required supply request details. The system stores the request record in Supply Requests (D2) and returns a submission confirmation. Approve Request (4.0) retrieves request details and approval history from D2 and presents pending requests to the appropriate authorized signatory or school administrator. The reviewer submits an approval decision and any remarks, after which the process records the decision and current approval stage in D2. This interaction is repeated for each required approval stage; rejection and clarification decisions are also recorded.
+In Submit Supply Request (3.0), a requestor or authorized administrator submits the required supply request details. The system stores the request record in Requisitions and Approvals (D2) and returns a submission confirmation. Approve Request (4.0) retrieves request details and approval history from D2 and presents pending requests to the appropriate authorized signatory or school administrator. The reviewer submits an approval decision and any remarks, after which the process records the decision and current approval stage in D2. This interaction is repeated for each required approval stage; rejection and clarification decisions are also recorded.
 
-Validate Request (5.0) retrieves fully approved requests from D2 and presents them to the SMO In-Charge for verification. The SMO provides a validation decision and any remarks. The process stores the validation result in D2 and provides the requestor with the validation details. Manage Supply (6.0) retrieves requests eligible for fulfillment from D2 and current inventory information from Inventory (D3). Based on the fulfillment details entered by the SMO, it records processing and release information in D2, applies the appropriate stock changes in D3, and returns processing confirmation to the SMO and fulfillment updates to the requestor.
+Validate Request (5.0) retrieves fully approved requests from D2 and presents them to the SMO In-Charge for verification. The SMO provides a validation decision and any remarks. The process stores the validation result in D2 and provides the requestor with the validation details. Manage Supply (6.0) retrieves requests eligible for fulfillment from D2 and current inventory information from Inventory Catalog and Transactions (D3). Based on the fulfillment details entered by the SMO, it records processing and release information in D2, applies the appropriate stock changes in D3, and returns processing confirmation to the SMO and fulfillment updates to the requestor.
 
 Track Request Status (7.0) receives a request identifier or other lookup criteria from the requestor, retrieves the corresponding status and progress information from D2, and displays the result. This process reads the latest recorded status; the approval, validation, and supply-management processes maintain the status records.
 
-Send Notification (8.0) uses approval status, request status, and deadline information from D2 together with recipient account and contact information from D1 to produce the applicable notifications. The SMO is notified of requests requiring attention, including approved requests and requests approaching or exceeding the processing deadline. Depending on the event and access permissions, notifications are also directed to the requestor and assigned signatory. The current project implements a three-working-day service-level policy, including a day-two warning and a day-three overdue check. These timing rules are part of the notification logic and are not represented as control-flow arrows.
+Send Notification (8.0) uses approval status, request status, and deadline information from D2 together with recipient account and contact information from D1 to produce the applicable notifications. It records in-app notifications and email delivery attempts in Notifications and Email Logs (D4). The SMO is notified of requests requiring attention, including approved requests and requests approaching or exceeding the processing deadline. Depending on the event and access permissions, notifications are also directed to the requestor and assigned signatory. The current project implements a three-working-day service-level policy, including a day-two warning and a day-three overdue check. These timing rules are part of the notification logic and are not represented as control-flow arrows.
+
+## ERD-to-DFD data-store mapping
+
+The ERD contains 15 relational tables. The DFD groups them by the data each process uses; the DFD store count is therefore not intended to equal the table count.
+
+| DFD store | ERD tables |
+| --- | --- |
+| **D1 Accounts and Departments** | `users`, `departments` |
+| **D2 Requisitions and Approvals** | `requisitions`, `requisition_items`, `approval_logs`, `digital_signatures` |
+| **D3 Inventory Catalog and Transactions** | `supplies`, `supply_categories`, `supply_units`, `supply_options`, `supply_option_values`, `supply_inventory_logs` |
+| **D4 Notifications and Email Logs** | `notifications`, `email_logs` |
+| **D5 User Activity Audit** | `user_activity_logs` |
+
+The DFD uses repeated symbols for the same D1-D5 stores where needed to keep flows readable. The mapping above documents the physical tables represented by each logical store.
 
 ## Scope and verification notes
 
-- This is a correction of the supplied eight-process scope, not an exhaustive model of every feature in the application. Separate account administration, reporting, archiving, and notification-history management would require additional flows or decomposition if included in the manuscript's scope.
+- This is a correction of the supplied eight-process scope, not an exhaustive model of every feature in the application. Full account administration, reporting, and archiving would require additional flows or decomposition if included in the manuscript's scope. D4 records notification and email activity; this diagram does not decompose notification-history browsing.
 - Final validation by SMO was confirmed by the project owner during this review.
 - The code and README implement in-app and email notifications. The neutral name Send Notification avoids promising browser/device push delivery that has not been established by the supplied evidence.
 - Three **working** days is the wording used by the current deadline service. The exact calculation, working-day calendar, and warning boundary should be documented in the system's business rules. A deadline is a target, not a guarantee of fulfillment.
 - A DFD shows data movement and transformation. It does not establish execution order, real-time delivery guarantees, or every permission rule by itself.
 - The parent/context DFD was not supplied. Balancing of the external inputs and outputs against that parent diagram remains to be checked. Include the same external roles and corresponding data flows at both levels, allowing grouped flows to be decomposed consistently.
-- The editable `.drawio` file opens in diagrams.net. The SVG is scalable; the PNG is suitable for ordinary document insertion; the PDF preserves vector shapes for printing.
+- The editable `.drawio` file opens in diagrams.net, and the SVG is scalable. Refresh PNG and PDF exports by running `node docs/dfd-review/render-dfd.mjs` in an environment where headless Chrome can start.
 
 ## References
 
@@ -51,4 +65,4 @@ Send Notification (8.0) uses approval status, request status, and deadline infor
 - [Project README](../../README.md) — approval workflow, SMO verification, notification channels, and deadline alerts.
 - [DeadlineNotificationService.php](../../app/Services/DeadlineNotificationService.php) — deadline-recipient selection and three-working-day notification wording.
 
-The diagram's topology was checked for process inputs and outputs and for flows involving a process. All text was checked against the drawing bounds, and the exported figure was visually inspected.
+The SVG and editable diagrams.net file are generated from the same graph by `generate-dfd.mjs`.

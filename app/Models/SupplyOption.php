@@ -12,7 +12,22 @@ class SupplyOption extends Model
         'supply_id',
         'name',
         'sort_order',
+        'is_required',
+        'input_type',
+        'allow_multiple',
+        'is_active',
+        'description',
+        'updated_by',
     ];
+
+    protected function casts(): array
+    {
+        return [
+            'is_required' => 'boolean',
+            'allow_multiple' => 'boolean',
+            'is_active' => 'boolean',
+        ];
+    }
 
     public function supply(): BelongsTo
     {

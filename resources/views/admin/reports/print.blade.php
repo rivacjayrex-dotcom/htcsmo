@@ -16,7 +16,7 @@
         .meta { color:#65786b; font-size:12px; }
         table { width:100%; border-collapse:collapse; font-size:12px; }
         thead { display:table-header-group; }
-        th,td { padding:6px 8px; border:1px solid #d5dfd7; text-align:left; overflow-wrap:anywhere; }
+        th,td { padding:6px 8px; border:1px solid #d5dfd7; text-align:left; overflow-wrap:normal; word-break:normal; hyphens:none; }
         th { color:#36513f; background:#eef4ef; }
         tr { break-inside:avoid; }
         .numeric { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }

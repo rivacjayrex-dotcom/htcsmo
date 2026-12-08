@@ -25,7 +25,7 @@
     {
       "id": "s1D1",
       "type": "store",
-      "label": "Accounts",
+      "label": "Accounts &\nDepartments",
       "x": 1245,
       "y": 305,
       "w": 240,
@@ -55,12 +55,22 @@
     {
       "id": "s2D1",
       "type": "store",
-      "label": "Accounts",
+      "label": "Accounts &\nDepartments",
       "x": 2735,
       "y": 305,
       "w": 240,
       "h": 90,
       "ref": "D1"
+    },
+    {
+      "id": "s2D5",
+      "type": "store",
+      "label": "User Activity\nAudit",
+      "x": 2735,
+      "y": 570,
+      "w": 240,
+      "h": 90,
+      "ref": "D5"
     },
     {
       "id": "p3",
@@ -85,7 +95,7 @@
     {
       "id": "s3D2",
       "type": "store",
-      "label": "Supply Requests",
+      "label": "Requisitions &\nApprovals",
       "x": 1245,
       "y": 785,
       "w": 240,
@@ -115,7 +125,7 @@
     {
       "id": "s4D2",
       "type": "store",
-      "label": "Supply Requests",
+      "label": "Requisitions &\nApprovals",
       "x": 2735,
       "y": 785,
       "w": 240,
@@ -155,7 +165,7 @@
     {
       "id": "s5D2",
       "type": "store",
-      "label": "Supply Requests",
+      "label": "Requisitions &\nApprovals",
       "x": 1245,
       "y": 1265,
       "w": 240,
@@ -195,7 +205,7 @@
     {
       "id": "s6D2",
       "type": "store",
-      "label": "Supply Requests",
+      "label": "Requisitions &\nApprovals",
       "x": 2735,
       "y": 1165,
       "w": 240,
@@ -205,7 +215,7 @@
     {
       "id": "s6D3",
       "type": "store",
-      "label": "Inventory",
+      "label": "Inventory Catalog &\nTransactions",
       "x": 2735,
       "y": 1410,
       "w": 240,
@@ -235,7 +245,7 @@
     {
       "id": "s7D2",
       "type": "store",
-      "label": "Supply Requests",
+      "label": "Requisitions &\nApprovals",
       "x": 1245,
       "y": 1745,
       "w": 240,
@@ -265,7 +275,7 @@
     {
       "id": "s8D1",
       "type": "store",
-      "label": "Accounts",
+      "label": "Accounts &\nDepartments",
       "x": 2735,
       "y": 1645,
       "w": 240,
@@ -275,12 +285,22 @@
     {
       "id": "s8D2",
       "type": "store",
-      "label": "Supply Requests",
+      "label": "Requisitions &\nApprovals",
       "x": 2735,
       "y": 1890,
       "w": 240,
       "h": 90,
       "ref": "D2"
+    },
+    {
+      "id": "s8D4",
+      "type": "store",
+      "label": "Notifications &\nEmail Logs",
+      "x": 2735,
+      "y": 1970,
+      "w": 240,
+      "h": 90,
+      "ref": "D4"
     }
   ],
   "flows": [
@@ -419,6 +439,31 @@
       ],
       "lx": 2565,
       "ly": 399
+    },
+    {
+      "from": "p2",
+      "to": "s2D5",
+      "label": "Login activity record",
+      "points": [
+        [
+          2395,
+          425
+        ],
+        [
+          2440,
+          425
+        ],
+        [
+          2440,
+          615
+        ],
+        [
+          2735,
+          615
+        ]
+      ],
+      "lx": 2565,
+      "ly": 640
     },
     {
       "from": "e3r",
@@ -885,6 +930,31 @@
       ],
       "lx": 2565,
       "ly": 1911
+    },
+    {
+      "from": "p8",
+      "to": "s8D4",
+      "label": "In-app notification and\nemail delivery records",
+      "points": [
+        [
+          2395,
+          1800
+        ],
+        [
+          2440,
+          1800
+        ],
+        [
+          2440,
+          2015
+        ],
+        [
+          2735,
+          2015
+        ]
+      ],
+      "lx": 2565,
+      "ly": 2039
     }
   ]
 }

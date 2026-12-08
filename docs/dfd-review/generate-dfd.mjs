@@ -36,36 +36,39 @@ const write = (p,s,label,yy,py=yy) => {
 };
 
 {
-  const p=process(1,'Register Account'), e=entity(1,'r','Requestor'), d=store(1,'D1','Accounts');
+  const p=process(1,'Register Account'), e=entity(1,'r','Requestor'), d=store(1,'D1','Accounts &\nDepartments');
   leftIn(e,p,'Personal and\nregistration details',p.y+42);
   leftOut(p,e,'Registration result',p.y+122);
   read(d,p,'Existing account data',d.y+20);
   write(p,d,'New account record',d.y+70);
 }
 {
-  const p=process(2,'Authenticate Account'), e=entity(2,'u','System Users\nRequestor / Signatory /\nSMO In-Charge'), d=store(2,'D1','Accounts');
+  const p=process(2,'Authenticate Account'), e=entity(2,'u','System Users\nRequestor / Signatory /\nSMO In-Charge'), d=store(2,'D1','Accounts &\nDepartments'), audit=store(2,'D5','User Activity\nAudit',430);
   leftIn(e,p,'Login credentials',p.y+42);
   leftOut(p,e,'Authentication result',p.y+122);
   write(p,d,'Account lookup criteria',d.y+20);
   flows.at(-1).ly=d.y-4;
   read(d,p,'Credential, role and\naccount-status data',d.y+70);
   flows.at(-1).ly=d.y+94;
+  write(p,audit,'Login activity record',audit.y+45,p.y+145);
+  flows.at(-1).points=[[p.x+p.w,p.y+145],[p.x+p.w+45,p.y+145],[p.x+p.w+45,audit.y+45],[audit.x,audit.y+45]];
+  flows.at(-1).ly=audit.y+70;
 }
 {
-  const p=process(3,'Submit Supply\nRequest'), e=entity(3,'r','Requestor /\nAuthorized Admin'), d=store(3,'D2','Supply Requests');
+  const p=process(3,'Submit Supply\nRequest'), e=entity(3,'r','Requestor /\nAuthorized Admin'), d=store(3,'D2','Requisitions &\nApprovals');
   leftIn(e,p,'Supply request details',p.y+42);
   leftOut(p,e,'Submission confirmation',p.y+122);
   write(p,d,'New supply request record',d.y+45);
 }
 {
-  const p=process(4,'Approve Request'), e=entity(4,'a','Authorized Signatory /\nSchool Admin'), d=store(4,'D2','Supply Requests');
+  const p=process(4,'Approve Request'), e=entity(4,'a','Authorized Signatory /\nSchool Admin'), d=store(4,'D2','Requisitions &\nApprovals');
   leftIn(e,p,'Approval decision\nand remarks',p.y+42);
   leftOut(p,e,'Pending requests and\nreview details',p.y+122);
   read(d,p,'Request details and\napproval history',d.y+20);
   write(p,d,'Approval decision and\ncurrent approval stage',d.y+70);
 }
 {
-  const p=process(5,'Validate Request'), e=entity(5,'s','SMO In-Charge',110,150), r=entity(5,'r','Requestor',335,65), d=store(5,'D2','Supply Requests');
+  const p=process(5,'Validate Request'), e=entity(5,'s','SMO In-Charge',110,150), r=entity(5,'r','Requestor',335,65), d=store(5,'D2','Requisitions &\nApprovals');
   leftIn(e,p,'Validation decision\nand remarks',p.y+30);
   leftOut(p,e,'Fully approved requests\nfor validation',p.y+100);
   edge(p,r,'Validation result',[[p.x+75,p.y+p.h],[p.x+75,r.y+32],[r.x+r.w,r.y+32]],(p.x+75+r.x+r.w)/2,r.y+8);
@@ -73,7 +76,7 @@ const write = (p,s,label,yy,py=yy) => {
   write(p,d,'Validation status\nand remarks',d.y+70);
 }
 {
-  const p=process(6,'Manage Supply'), e=entity(6,'s','SMO In-Charge',110,150), r=entity(6,'r','Requestor',335,65), d=store(6,'D2','Supply Requests',65), stock=store(6,'D3','Inventory',310);
+  const p=process(6,'Manage Supply'), e=entity(6,'s','SMO In-Charge',110,150), r=entity(6,'r','Requestor',335,65), d=store(6,'D2','Requisitions &\nApprovals',65), stock=store(6,'D3','Inventory Catalog &\nTransactions',310);
   leftIn(e,p,'Fulfillment details and\nstock adjustments',p.y+30);
   leftOut(p,e,'Processing confirmation',p.y+100);
   edge(p,r,'Fulfillment / release update',[[p.x+75,p.y+p.h],[p.x+75,r.y+32],[r.x+r.w,r.y+32]],(p.x+75+r.x+r.w)/2,r.y+8);
@@ -91,7 +94,7 @@ const write = (p,s,label,yy,py=yy) => {
   flows.at(-1).ly=(stock.y+70+p.y+145)/2+34;
 }
 {
-  const p=process(7,'Track Request\nStatus'), e=entity(7,'r','Requestor'), d=store(7,'D2','Supply Requests');
+  const p=process(7,'Track Request\nStatus'), e=entity(7,'r','Requestor'), d=store(7,'D2','Requisitions &\nApprovals');
   leftIn(e,p,'Request ID and\nstatus lookup criteria',p.y+42);
   leftOut(p,e,'Current request status\nand progress details',p.y+122);
   write(p,d,'Request lookup criteria',d.y+20);
@@ -100,10 +103,11 @@ const write = (p,s,label,yy,py=yy) => {
   flows.at(-1).ly=d.y+94;
 }
 {
-  const p=process(8,'Send Notification'), e=entity(8,'u','Notification Recipients\nSMO In-Charge /\nRequestor /\nAssigned Signatory',125,190), a=store(8,'D1','Accounts',65), d=store(8,'D2','Supply Requests',310);
+  const p=process(8,'Send Notification'), e=entity(8,'u','Notification Recipients\nSMO In-Charge /\nRequestor /\nAssigned Signatory',125,190), a=store(8,'D1','Accounts &\nDepartments',65), d=store(8,'D2','Requisitions &\nApprovals',310), messages=store(8,'D4','Notifications &\nEmail Logs',390);
   leftOut(p,e,'Approval / status notification;\ndeadline warning or overdue alert',p.y+80);
   read(a,p,'Recipient account and\ncontact data',a.y+45,p.y+40);
   read(d,p,'Approval / request status,\nsubmission and due-date data',d.y+45,p.y+120);
+  write(p,messages,'In-app notification and\nemail delivery records',messages.y+45,p.y+80);
 }
 
 const lines = (s, x, y, size=21, weight=400, fill='#151515') => {
@@ -132,9 +136,9 @@ for(const n of nodes) {
   }
 }
 svg.push(`<path d="M50,2070 H2950" stroke="#777" stroke-width="1"/>`);
-svg.push(lines('Repeated entities and stores represent the SAME roles and logical data stores; they are repeated for readability.',W/2,2107,22));
-svg.push(lines('Grouped role labels share the shown inputs / outputs. Notification recipients depend on the event and permissions.',W/2,2143,22));
-svg.push(lines('Process numbers identify functions, not execution order. Deadline policy: three working days; warning and overdue checks belong to process 8.0.',W/2,2178,21));
+svg.push(lines('Repeated entities and stores represent the same roles and logical data stores; see the accompanying table-to-store mapping.',W/2,2107,21));
+svg.push(lines('Grouped role labels share the shown inputs / outputs. Notification recipients depend on the event and permissions.',W/2,2143,21));
+svg.push(lines('Process numbers identify functions, not execution order. Deadline policy: three working days; warning and overdue checks belong to process 8.0.',W/2,2178,20));
 svg.push('</svg>');
 writeFileSync(dir+'figure-3-level-1-dfd.svg',svg.join('\n'));
 
@@ -157,9 +161,9 @@ flows.forEach((f,i)=>{
   cells.push(`<mxCell id="f${i}" value="" style="edgeStyle=none;html=0;endArrow=block;endFill=1;strokeColor=#151515;strokeWidth=2;exitX=${exitX};exitY=${exitY};entryX=${entryX};entryY=${entryY};exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="${f.from}" target="${f.to}"><mxGeometry relative="1" as="geometry"><Array as="points">${f.points.slice(1,-1).map(p=>`<mxPoint x="${p[0]}" y="${p[1]}"/>`).join('')}</Array></mxGeometry></mxCell>`);
   cellText('flabel'+i,f.label,f.lx-171,f.ly-30,342,60,20);
 });
-cellText('note1','Repeated entities and stores represent the same roles and logical data stores; they are repeated for readability.',50,2080,2900,40,22);
-cellText('note2','Grouped role labels share the shown inputs / outputs. Notification recipients depend on the event and permissions.',50,2120,2900,35,22);
-cellText('note3','Process numbers identify functions, not execution order. Deadline policy: three working days; warning and overdue checks belong to process 8.0.',50,2155,2900,35,21);
+cellText('note1','Repeated entities and stores represent the same roles and logical data stores; see the accompanying table-to-store mapping.',50,2080,2900,40,21);
+cellText('note2','Grouped role labels share the shown inputs / outputs. Notification recipients depend on the event and permissions.',50,2120,2900,35,21);
+cellText('note3','Process numbers identify functions, not execution order. Deadline policy: three working days; warning and overdue checks belong to process 8.0.',50,2155,2900,35,20);
 writeFileSync(dir+'figure-3-level-1-dfd.drawio',`<?xml version="1.0" encoding="UTF-8"?><mxfile host="app.diagrams.net"><diagram id="figure3" name="Figure 3 - Level 1 DFD"><mxGraphModel dx="3000" dy="2200" grid="1" gridSize="10" page="1" pageScale="1" pageWidth="3000" pageHeight="2200"><root>${cells.join('\n')}</root></mxGraphModel></diagram></mxfile>`);
 writeFileSync(dir+'diagram-data.json',JSON.stringify({width:W,height:H,nodes,flows},null,2));
 console.log(`Created vector and editable diagram: ${nodes.length} symbols, ${flows.length} data flows.`);

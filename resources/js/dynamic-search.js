@@ -78,19 +78,40 @@ export function initializeDynamicSearch(browser = window, doc = document) {
     };
     const customDates = form => {
         const period = form.elements.namedItem('period');
-        if (!period) return;
-        form.querySelectorAll('[data-custom-date-field]').forEach(field => {
-            const input = field.querySelector('input');
-            field.hidden = period.value !== 'custom';
-            input.disabled = field.hidden;
-            input.required = !field.hidden;
-        });
-        form.querySelectorAll('[data-semester-field]').forEach(field => {
-            const input = field.querySelector('select');
-            field.hidden = period.value !== 'semester';
-            input.disabled = field.hidden;
-            input.required = !field.hidden;
-        });
+        if (period) {
+            form.querySelectorAll('[data-custom-date-field]').forEach(field => {
+                const input = field.querySelector('input');
+                field.hidden = period.value !== 'custom';
+                input.disabled = field.hidden;
+                input.required = !field.hidden;
+            });
+            form.querySelectorAll('[data-semester-field]').forEach(field => {
+                const input = field.querySelector('select');
+                field.hidden = period.value !== 'semester';
+                input.disabled = field.hidden;
+                input.required = !field.hidden;
+            });
+        }
+        const statusGroup = form.elements.namedItem('status_group');
+        if (statusGroup) {
+            form.querySelectorAll('[data-status-group-field]').forEach(field => {
+                const status = field.querySelector('select');
+                const active = Boolean(statusGroup.value);
+                field.hidden = !active;
+                status.disabled = !active;
+                const label = field.querySelector('[data-status-group-label]');
+                if (label) label.textContent = statusGroup.value === 'approved'
+                    ? label.dataset.approvedLabel
+                    : label.dataset.pendingLabel;
+                [...status.options].forEach(option => {
+                    if (!option.dataset.statusGroup) return;
+                    const visible = option.dataset.statusGroup === statusGroup.value;
+                    option.hidden = !visible;
+                    option.disabled = !visible;
+                });
+                if (status.selectedOptions[0]?.disabled) status.value = '';
+            });
+        }
     };
     const validate = (form, root) => {
         customDates(form);
@@ -264,6 +285,10 @@ export function initializeDynamicSearch(browser = window, doc = document) {
         if (!safeForm(input.form) || !input.matches('select, input[type="date"], input[type="radio"], input[type="checkbox"]')) return;
         const root = input.form.closest(workspaceSelector);
         if (!root) return;
+        if (input.name === 'status_group') {
+            const status = input.form.elements.namedItem('status');
+            if (status && !status.selectedOptions[0]?.dataset.statusGroup?.includes(input.value)) status.value = '';
+        }
         cancel(root);
         run(input.form, input);
     });

@@ -11,10 +11,6 @@
                 $overviewPeriod = ['period' => 'current_semester'];
             }
         @endphp
-        <header class="report-page-heading no-print">
-            <div><h1>Report Center</h1><p>Choose a report, set your filters, then print or export.</p></div>
-            <a href="{{ route('admin.reports.index', $overviewPeriod) }}" class="report-analytics-link"><i data-lucide="chart-no-axes-combined" aria-hidden="true"></i> Operational Analytics</a>
-        </header>
         <div data-filter-region="context">
         @if(in_array($reportType, ['inventory_movements', 'item_usage']) && request('supply_id'))
             <div class="alert alert-light border d-flex flex-wrap justify-content-between gap-2">

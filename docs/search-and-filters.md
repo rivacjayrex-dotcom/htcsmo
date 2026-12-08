@@ -15,7 +15,7 @@ The route/controller/view inventory covered every search field, GET filter form,
 | Personnel management | `admin.users.manage` | Search, role categories, clear/single-category removal, pagination; existing management scope retained | `#personnel-results` |
 | Notifications | `notifications` | Category links and pagination now use shared history, error handling, and orientation | `#notification-results` |
 | Operational analytics | `admin.reports.index` | Period, valid custom dates, reset; totals and chart/table sections update together | `#analytics-results` |
-| Report Center | `admin.reports.builder` | Period, valid dates, department, role, status, tier, stock/category/transaction filters, clear, item-filter removal, pagination | `#report-preview` |
+| Report Center | `admin.reports.builder` | Period, valid dates, requestor, department, role, pending/approved workflow stage, selectable requisition columns, tier, stock/category/transaction filters, clear, item-filter removal, pagination | `#report-preview` |
 | Approval/fulfillment queue | `admin.approvals` | Search, department, tier, status, valid paired submission dates, sort, group links, clear, and pagination use the shared helper. Actions preserve validated queue filters/group/page and remain deliberate POST forms. | `#approval-results` |
 
 ## Shared implementation
@@ -33,7 +33,7 @@ Without JavaScript, `noscript` submit buttons and custom-date inputs provide ser
 ## Deliberate actions and exceptions
 
 - CSV, PDF generation/download, forecast PDF, print, and archive exports retain explicit controls. Exports use the current filters and still include all matching rows according to the existing report/archive calculations.
-- Report-type radio changes automatically navigate using GET and `#report-preview`. A full load is needed to recreate type-dependent fields and the existing Bootstrap PDF-generation modal. Other preview filters update the result fragments in place.
+- Report-type selector changes automatically navigate using GET and `#report-preview`. A full load is needed to recreate type-dependent fields and the existing Bootstrap PDF-generation modal. Other preview filters update the result fragments in place.
 - Create/edit/delete, withdrawal, profile updates, access approval, notifications' mark-read actions, procurement approvals, reminders, stock processing, and pickup confirmation are never auto-submitted by this helper.
 - Inventory bulk selections remain in the existing Alpine workspace while catalog result regions change. Forecasts and stock totals continue to use the complete inventory dataset.
 
