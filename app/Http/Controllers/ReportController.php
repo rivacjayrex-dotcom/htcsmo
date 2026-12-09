@@ -289,10 +289,11 @@ class ReportController extends Controller
             default => $this->requisitionReport($request, $dateFrom, $dateTo),
         };
 
-        if ($reportType === 'requisitions' && $this->isExportRequest($request) && $request->boolean('column_preferences')) {
-            $excluded = array_values(array_intersect($request->input('exclude_columns', []), ['specifications', 'unit_price']));
-            $report['columns'] = array_values(array_filter($report['columns'], fn (array $column) => ! in_array($column['key'], $excluded, true)));
-            $report['rows'] = $report['rows']->map(fn (array $row) => array_diff_key($row, array_flip($excluded)));
+        if ($reportType === 'requisitions' && $this->isExportRequest($request) && $request->boolean('column_visibility')) {
+            $visible = array_flip(array_unique($request->input('visible_columns', [])));
+            $report['columns'] = array_values(array_filter($report['columns'], fn (array $column) => isset($visible[$column['key']])));
+            $exportKeys = array_flip(array_column($report['columns'], 'key'));
+            $report['rows'] = $report['rows']->map(fn (array $row) => array_intersect_key($row, $exportKeys));
         }
 
         if ($reportType === 'inventory') {

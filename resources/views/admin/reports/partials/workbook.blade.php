@@ -125,7 +125,7 @@
                 @if($reportType === 'inventory')<div class="report-filter"><label for="stock_filter">Stock level</label><select id="stock_filter" name="stock_filter" class="form-select"><option value="">All stock levels</option><option value="low" @selected(request('stock_filter') === 'low')>Low stock</option><option value="out" @selected(request('stock_filter') === 'out')>Out of stock</option></select></div>@endif
                 @if($reportType === 'inventory_movements')<div class="report-filter"><label for="transaction_type">Transaction</label><select id="transaction_type" name="transaction_type" class="form-select"><option value="">All transactions</option><option value="release_deduction" @selected(request('transaction_type') === 'release_deduction')>Stock release</option><option value="restock_delivery" @selected(request('transaction_type') === 'restock_delivery')>Delivery</option><option value="manual_adjustment" @selected(request('transaction_type') === 'manual_adjustment')>Adjustment</option></select></div>@endif
             @endif
-            <a href="{{ route('admin.reports.builder', ['report_type' => $reportType]) }}#report-preview" data-filter-link class="report-reset" title="Reset filters"><i data-lucide="rotate-ccw" aria-hidden="true"></i><span>Reset</span></a>
+            <a href="{{ route('admin.reports.builder', ['report_type' => $reportType]) }}#report-preview" class="report-reset" title="Reset filters"><i data-lucide="rotate-ccw" aria-hidden="true"></i><span>Reset</span></a>
             <x-filter-submit />
         </div>
         @if($reportType !== 'inventory')<small id="report-date-error" class="report-date-feedback" data-filter-date-error></small>@endif
