@@ -96,7 +96,7 @@ export function initializeDynamicSearch(browser = window, doc = document) {
         if (statusGroup) {
             form.querySelectorAll('[data-status-group-field]').forEach(field => {
                 const status = field.querySelector('select');
-                const active = Boolean(statusGroup.value);
+                const active = ['pending', 'approved'].includes(statusGroup.value);
                 field.hidden = !active;
                 status.disabled = !active;
                 const label = field.querySelector('[data-status-group-label]');
@@ -288,6 +288,17 @@ export function initializeDynamicSearch(browser = window, doc = document) {
         if (input.name === 'status_group') {
             const status = input.form.elements.namedItem('status');
             if (status && !status.selectedOptions[0]?.dataset.statusGroup?.includes(input.value)) status.value = '';
+        }
+        if (input.hasAttribute('data-column-visibility')) {
+            if (!input.checked && !input.form.querySelector('[data-column-visibility]:checked')) {
+                input.checked = true;
+                status(root, 'Keep at least one table column visible.', 'invalid');
+                return;
+            }
+            root.querySelector('[data-filter-region="preview"]')?.querySelectorAll('[data-column]')
+                .forEach(cell => { if (cell.dataset.column === input.value) cell.hidden = !input.checked; });
+            const visibility = input.form.elements.namedItem('column_visibility');
+            if (visibility) visibility.value = '1';
         }
         cancel(root);
         run(input.form, input);

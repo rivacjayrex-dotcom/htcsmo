@@ -117,6 +117,8 @@ Route::middleware('auth')->group(function () {
 Route::middleware(['auth', 'role:smo'])->group(function () {
     Route::get('/admin/reports', [ReportController::class, 'index'])->name('admin.reports.index');
     Route::get('/admin/reports/builder', [ReportController::class, 'builder'])->name('admin.reports.builder');
+    Route::get('/admin/reports/requisitions/{requisition}/details', [ReportController::class, 'requisitionDetails'])
+        ->whereNumber('requisition')->name('admin.reports.requisitions.details');
     Route::get('/admin/reports/generate', [ReportController::class, 'generate'])->name('admin.reports.generate');
 
     // Preserve the old analytics bookmark; the main reports URL is now the analytics page.

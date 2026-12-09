@@ -15,6 +15,10 @@
     $currentAcademicYear = now()->month >= 8 ? now()->year : now()->year - 1;
     $academicYears = collect(range($currentAcademicYear + 1, $currentAcademicYear - 5))->push((int) request('academic_year', $currentAcademicYear))->unique()->sortDesc();
     $currentTerm = now()->month >= 8 ? 'first' : (now()->month <= 5 ? 'second' : 'summer');
+    $availableColumnKeys = array_column($columns, 'key');
+    $visibleColumnKeys = request()->boolean('column_visibility')
+        ? array_intersect($availableColumnKeys, (array) request('visible_columns', []))
+        : $availableColumnKeys;
     $scopeCopy = match ($reportType) {
         'dept_spending' => 'Supply costs from completed and released requests, grouped by department.',
         'item_usage' => 'Quantities issued from stock, grouped by item and unit.',
@@ -83,30 +87,36 @@
                 <div class="report-filter"><label for="account_status">Account status</label><select id="account_status" name="account_status" class="form-select"><option value="">All accounts</option>@foreach(['active', 'pending', 'suspended'] as $status)<option value="{{ $status }}" @selected(request('account_status') === $status)>{{ ucfirst($status) }}</option>@endforeach</select></div>
             @endif
             @if($reportType === 'requisitions')
-                <div class="report-filter"><label for="requestor_id">Requestor</label><select id="requestor_id" name="requestor_id" class="form-select"><option value="">All requestors</option>@foreach($requestorOptions as $requestor)<option value="{{ $requestor->id }}" @selected((string) request('requestor_id') === (string) $requestor->id)>{{ $requestor->name }} ({{ $requestor->department ?: 'Unassigned' }})</option>@endforeach</select></div>
-                <div class="report-filter"><label for="date_basis">Date basis</label><select id="date_basis" name="date_basis" class="form-select"><option value="submitted" @selected(request('date_basis', 'submitted') === 'submitted')>Submitted</option><option value="fulfilled" @selected(request('date_basis') === 'fulfilled')>Completed / released</option></select></div>
+                <div class="report-filter report-filter-search"><label for="report_search">Search requisitions</label><input id="report_search" type="search" name="search" value="{{ request('search') }}" class="form-control" placeholder="Tracking, requestor, item, details…" autocomplete="off"></div>
                 <div class="report-filter is-short"><label for="tier">Tier</label><select id="tier" name="tier" class="form-select"><option value="">All tiers</option><option value="minor" @selected(request('tier') === 'minor')>Minor</option><option value="major" @selected(request('tier') === 'major')>Major</option></select></div>
                 <div class="report-filter"><label for="status_group">Status</label><select id="status_group" name="status_group" class="form-select">
                     <option value="" @selected(!request('status_group'))>All Status</option>
                     <option value="pending" @selected(request('status_group') === 'pending')>Pending</option>
                     <option value="approved" @selected(request('status_group') === 'approved')>Approved</option>
+                    <option value="processing" @selected(request('status_group') === 'processing')>Processing</option>
+                    <option value="ready_for_pickup" @selected(request('status_group') === 'ready_for_pickup')>Ready for Pickup</option>
+                    <option value="completed" @selected(request('status_group') === 'completed')>Completed</option>
                 </select></div>
-                <div class="report-filter" data-status-group-field @if(!request('status_group')) hidden @endif>
+                <div class="report-filter" data-status-group-field @if(!in_array(request('status_group'), ['pending', 'approved'], true)) hidden @endif>
                     <label for="status" data-status-group-label data-pending-label="Pending status" data-approved-label="Approved status">{{ request('status_group') === 'approved' ? 'Approved status' : 'Pending status' }}</label>
-                    <select id="status" name="status" class="form-select" @disabled(!request('status_group'))>
-                        <option value="">All matching statuses</option>
-                        @foreach(['pending' => ['pending_dept_head' => 'Pending (Dept Head)', 'pending_vp_finance' => 'Pending (VP Finance)', 'pending_vp_admin' => 'Pending (VP Administration)', 'pending_provost' => 'Pending (Provost)', 'pending_president' => 'Pending (President)'], 'approved' => ['approved_vp_finance' => 'Approved (VP Finance)', 'approved_president' => 'Approved (President)']] as $group => $statuses)
+                    <select id="status" name="status" class="form-select" @disabled(!in_array(request('status_group'), ['pending', 'approved'], true))>
+                        <option value="">All Statuses</option>
+                        @foreach(['pending' => ['pending_dept_head' => 'Pending (Dept Head)', 'pending_vp_finance' => 'Pending (VP Finance)', 'pending_vp_admin' => 'Pending (VP Administration)', 'pending_provost' => 'Pending (Provost)', 'pending_president' => 'Pending (President)', 'pending_smo' => 'Pending (SMO In-Charge)'], 'approved' => ['approved_dept_head' => 'Approved (Dept Head)', 'approved_vp_finance' => 'Approved (VP Finance)', 'approved_vp_admin' => 'Approved (VP Administration)', 'approved_provost' => 'Approved (Provost)', 'approved_president' => 'Approved (President)']] as $group => $statuses)
                             @foreach($statuses as $value => $label)<option value="{{ $value }}" data-status-group="{{ $group }}" @if(request('status_group') !== $group) hidden disabled @endif @selected(request('status') === $value)>{{ $label }}</option>@endforeach
                         @endforeach
                     </select>
                 </div>
                 <div class="report-column-options">
                     <input type="hidden" name="column_preferences" value="1">
-                    <details>
-                        <summary>Print / export columns</summary>
-                        <span>Choose fields to leave out of the preview and exports.</span>
-                        <label><input type="checkbox" name="exclude_columns[]" value="specifications" @checked(in_array('specifications', request('exclude_columns', []), true))> Exclude Specifications</label>
-                        <label><input type="checkbox" name="exclude_columns[]" value="unit_price" @checked(in_array('unit_price', request('exclude_columns', []), true))> Exclude Unit Price</label>
+                    <details class="report-visible-columns">
+                        <summary><i data-lucide="eye" aria-hidden="true"></i> View table columns</summary>
+                        <span>Choose which columns appear in the preview.</span>
+                        <input type="hidden" name="column_visibility" value="{{ request('column_visibility', '0') }}">
+                        <div class="report-visible-column-list">
+                            @foreach($columns as $column)
+                                <label><input type="checkbox" name="visible_columns[]" value="{{ $column['key'] }}" data-column-visibility @checked(!request()->boolean('column_visibility') || in_array($column['key'], request('visible_columns', []), true))><span>{{ $column['label'] }}</span></label>
+                            @endforeach
+                        </div>
                     </details>
                 </div>
             @endif
@@ -125,16 +135,16 @@
     <div id="report-preview" class="report-preview-card" data-filter-results data-filter-region="preview" data-result-count="{{ $pagination?->total() ?? $rows->count() }}" tabindex="-1" aria-label="Matching report records">
         <div class="report-preview-header">
             <div><h2>{{ $title }}</h2><p>{{ request('dept') === '__unassigned' ? 'Unassigned' : (request('dept') ?: 'All departments') }} <span aria-hidden="true">/</span> {{ $periodLabel }}</p></div>
-            <div class="report-summary"><span>{{ $summaryLabel }}</span><strong>{{ $summaryType === 'money' ? '₱'.number_format($summaryValue, 2) : number_format($summaryValue) }}</strong></div>
         </div>
         <div class="report-sheet-grid" tabindex="0" aria-label="Report spreadsheet; scroll to see all columns">
             <table class="report-table">
                 <thead>
-                    <tr><th scope="col" class="report-row-number">#</th>@foreach($columns as $column)<th scope="col" data-column="{{ $column['key'] }}" class="{{ in_array($column['type'], ['money', 'number']) ? 'is-numeric' : '' }}">{{ $column['label'] }}</th>@endforeach</tr></thead>
+                    <tr><th scope="col" class="report-row-number">#</th>@foreach($columns as $column)<th scope="col" data-column="{{ $column['key'] }}" @if(!in_array($column['key'], $visibleColumnKeys, true)) hidden @endif class="{{ in_array($column['type'], ['money', 'number']) ? 'is-numeric' : '' }}">{{ $column['label'] }}</th>@endforeach</tr></thead>
                 <tbody>
                     @forelse($rows as $row)
-                        <tr><th scope="row" class="report-row-number">{{ ($pagination?->firstItem() ?? 1) + $loop->index }}</th>
-                            @foreach($columns as $column)<td data-column="{{ $column['key'] }}" class="{{ in_array($column['type'], ['money', 'number']) ? 'is-numeric' : '' }}">@if($column['type'] === 'money')₱{{ number_format((float) ($row[$column['key']] ?? 0), 2) }}@elseif($column['type'] === 'number'){{ number_format((float) ($row[$column['key']] ?? 0)) }}@else{{ $row[$column['key']] ?? '—' }}@endif</td>@endforeach
+                        <tr data-report-row @if($reportType === 'requisitions') data-detail-url="{{ route('admin.reports.requisitions.details', $row['requisition_id']) }}" @endif tabindex="0" aria-haspopup="dialog" aria-label="Open row details">
+                            <th scope="row" class="report-row-number">{{ ($pagination?->firstItem() ?? 1) + $loop->index }}</th>
+                            @foreach($columns as $column)<td data-column="{{ $column['key'] }}" data-label="{{ $column['label'] }}" @if(!in_array($column['key'], $visibleColumnKeys, true)) hidden @endif class="{{ in_array($column['type'], ['money', 'number']) ? 'is-numeric' : '' }}">@if($column['type'] === 'money')₱{{ number_format((float) ($row[$column['key']] ?? 0), 2) }}@elseif($column['type'] === 'number'){{ number_format((float) ($row[$column['key']] ?? 0)) }}@else{{ $row[$column['key']] ?? '—' }}@endif</td>@endforeach
                         </tr>
                     @empty
                         <tr><td colspan="{{ count($columns) + 1 }}" class="report-empty"><i data-lucide="sheet" aria-hidden="true"></i><strong>No records for these filters</strong><span>Choose a different department or reporting period.</span></td></tr>
@@ -142,7 +152,7 @@
                 </tbody>
             </table>
         </div>
-        <footer class="report-sheet-footer"><span>{{ $pagination ? number_format($pagination->firstItem() ?? 0).'–'.number_format($pagination->lastItem() ?? 0).' of '.number_format($pagination->total()) : number_format($rows->count()) }} rows <span aria-hidden="true">·</span> {{ count($columns) }} columns</span><span class="report-page-summary">Summary: {{ $pagination ? 'current page' : 'all rows' }}. Print, PDF, and CSV use all filtered records.</span>@if($pagination)<div data-filter-pagination>{{ $pagination->fragment('report-preview')->links() }}</div>@endif</footer>
+        <footer class="report-sheet-footer"><span>{{ $pagination ? number_format($pagination->firstItem() ?? 0).'–'.number_format($pagination->lastItem() ?? 0).' of '.number_format($pagination->total()) : number_format($rows->count()) }} rows <span aria-hidden="true">·</span> {{ count($visibleColumnKeys) }} columns shown</span><span class="report-page-summary">Summary: {{ $pagination ? 'current page' : 'all rows' }}. Print, PDF, and CSV use all filtered records.</span>@if($pagination)<div data-filter-pagination>{{ $pagination->fragment('report-preview')->links() }}</div>@endif</footer>
         @if($basisLabel)<details class="report-data-notes"><summary>About this data</summary><p>{{ $basisLabel }}</p><p>Print and PDF support up to {{ number_format($pdfRowLimit) }} rows. CSV includes all filtered records.</p></details>@endif
     </div>
 </section>
