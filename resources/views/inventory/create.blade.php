@@ -37,15 +37,7 @@
                                     <label class="form-label mini-label">Category <span class="text-danger">*</span></label>
                                     <select name="category" class="form-select border-0 bg-light py-2 shadow-none @error('category') is-invalid @enderror" required>
                                         <option value="">-- Select Category --</option>
-                                        @foreach([
-                                            'Cleaning Supplies',
-                                            'Construction Supplies',
-                                            'Drugs and Medicines',
-                                            'Maintenance Supplies',
-                                            'Medical Supplies',
-                                            'Non-Medical Supplies',
-                                            'Office Supplies'
-                                        ] as $cat)
+                                        @foreach($categories as $cat)
                                             <option value="{{ $cat }}" {{ old('category') == $cat ? 'selected' : '' }}>{{ $cat }}</option>
                                         @endforeach
                                     </select>

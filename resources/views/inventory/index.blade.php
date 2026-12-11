@@ -26,7 +26,10 @@
             <div>
                 <h3>Manage Supply</h3>
             </div>
-            <a href="{{ route('inventory.create') }}" class="btn btn-htc inventory-add-btn"><i data-lucide="plus"></i> Register new item</a>
+            <div class="d-flex gap-2">
+                <a href="{{ route('inventory.categories.index') }}" class="btn btn-outline-success inventory-add-btn"><i data-lucide="folder-cog"></i> Manage catalogs</a>
+                <a href="{{ route('inventory.create') }}" class="btn btn-htc inventory-add-btn"><i data-lucide="plus"></i> Register new item</a>
+            </div>
         </div>
 
         <section class="inventory-overview-section" id="inventory-overview" aria-label="Stock summary" data-filter-region="summary">

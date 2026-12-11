@@ -72,6 +72,7 @@ class ReportController extends Controller
 
         return view('admin.reports', [
             ...$analytics->build($dateFrom, $dateTo),
+            'supplyCategories' => SupplyCategory::orderBy('category_name')->pluck('category_name'),
             'periodLabel' => $periodLabel,
             'periodQuery' => $periodQuery,
             'dateFrom' => $dateFrom,

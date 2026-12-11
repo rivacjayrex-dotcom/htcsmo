@@ -10,6 +10,7 @@ use App\Http\Controllers\RequestController;
 use App\Http\Controllers\RequisitionController;
 use App\Http\Controllers\SessionRecoveryController;
 use App\Http\Controllers\SupplyController;
+use App\Http\Controllers\SupplyCategoryController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/session/recover', [SessionRecoveryController::class, 'recover'])->name('session.recover');
@@ -38,6 +39,10 @@ Route::middleware(['auth'])->group(function () {
 Route::middleware(['auth', 'role:smo'])->group(function () {
     // Inventory Management
     Route::get('/inventory', [SupplyController::class, 'index'])->name('inventory.index');
+    Route::get('/inventory/catalogs', [SupplyCategoryController::class, 'index'])->name('inventory.categories.index');
+    Route::post('/inventory/catalogs', [SupplyCategoryController::class, 'store'])->name('inventory.categories.store');
+    Route::patch('/inventory/catalogs/{category}', [SupplyCategoryController::class, 'update'])->name('inventory.categories.update');
+    Route::delete('/inventory/catalogs/{category}', [SupplyCategoryController::class, 'destroy'])->name('inventory.categories.destroy');
     Route::get('/inventory/forecast/report', [SupplyController::class, 'forecastReport'])->name('inventory.forecast.report');
     Route::get('/inventory/create', [SupplyController::class, 'create'])->name('inventory.create');
     Route::post('/inventory', [SupplyController::class, 'store'])->name('inventory.store');

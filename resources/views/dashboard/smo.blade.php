@@ -119,11 +119,11 @@
                 <div class="priority-heading">
                     <span class="priority-symbol"><i data-lucide="{{ $stats['low_stock'] > 0 ? 'package-minus' : 'package-check' }}"></i></span>
                     <div>
-                        <span>Inventory warning</span>
+                        <span>Supply warning</span>
                         <h3>{{ $stats['low_stock'] > 0 ? ($stats['low_stock'] === 1 ? '1 item requires restocking' : $stats['low_stock'].' items require restocking') : 'Inventory thresholds are healthy' }}</h3>
                         @if($stats['out_of_stock'] > 0)<small>{{ $stats['out_of_stock'] }} out of stock</small>@endif
                     </div>
-                    <a href="{{ route('inventory.index') }}">Manage inventory <i data-lucide="arrow-up-right"></i></a>
+                    <a href="{{ route('inventory.index') }}">Manage Supply <i data-lucide="arrow-up-right"></i></a>
                 </div>
                 <div class="priority-list">
                     @forelse($lowStockSupplies as $stockItem)

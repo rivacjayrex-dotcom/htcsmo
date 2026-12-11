@@ -146,7 +146,9 @@ class SupplyController extends Controller
     // Show the form to add a new item
     public function create()
     {
-        return view('inventory.create');
+        $categories = SupplyCategory::orderBy('category_name')->pluck('category_name');
+
+        return view('inventory.create', compact('categories'));
     }
 
     // Save a new item to the database
@@ -158,7 +160,7 @@ class SupplyController extends Controller
             'item_name' => 'required|string|max:255',
             'size' => 'nullable|string|max:100',
             'supplier' => 'nullable|string|max:255',
-            'category' => 'required|in:Cleaning Supplies,Construction Supplies,Drugs and Medicines,Maintenance Supplies,Medical Supplies,Non-Medical Supplies,Office Supplies',
+            'category' => ['required', Rule::exists('supply_categories', 'category_name')],
             'specifications' => 'required|string|min:3',
             'quantity' => $stockRequired.'|integer|min:0',
             'unit' => 'required|string|max:50',
@@ -206,8 +208,9 @@ class SupplyController extends Controller
     public function edit(int $id)
     {
         $item = Supply::findOrFail($id);
+        $categories = SupplyCategory::orderBy('category_name')->pluck('category_name');
 
-        return view('inventory.edit', compact('item'));
+        return view('inventory.edit', compact('item', 'categories'));
     }
 
     public function editProduct(int $id, InventoryProductService $products)
@@ -257,7 +260,7 @@ class SupplyController extends Controller
             'item_name' => 'required|string|max:255',
             'size' => 'nullable|string|max:100',
             'supplier' => 'nullable|string|max:255',
-            'category' => 'required|in:Cleaning Supplies,Construction Supplies,Drugs and Medicines,Maintenance Supplies,Medical Supplies,Non-Medical Supplies,Office Supplies',
+            'category' => ['required', Rule::exists('supply_categories', 'category_name')],
             'specifications' => 'required|string|min:3',
             'quantity' => 'required|integer|min:0',
             'unit' => 'required|string|max:50',
