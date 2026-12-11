@@ -16,9 +16,15 @@
     $academicYears = collect(range($currentAcademicYear + 1, $currentAcademicYear - 5))->push((int) request('academic_year', $currentAcademicYear))->unique()->sortDesc();
     $currentTerm = now()->month >= 8 ? 'first' : (now()->month <= 5 ? 'second' : 'summer');
     $availableColumnKeys = array_column($columns, 'key');
-    $visibleColumnKeys = request()->boolean('column_visibility')
-        ? array_intersect($availableColumnKeys, (array) request('visible_columns', []))
+    $defaultVisibleColumnKeys = $reportType === 'requisitions'
+        ? ['tracking', 'submitted', 'fulfilled_date', 'requestor', 'department', 'purpose']
         : $availableColumnKeys;
+    $visibleColumnKeys = request()->boolean('column_visibility') || request()->filled('visible_columns')
+        ? array_intersect($availableColumnKeys, (array) request('visible_columns', []))
+        : $defaultVisibleColumnKeys;
+    $previewRows = $reportType === 'requisitions'
+        ? $rows->unique('requisition_id')->values()
+        : $rows;
     $scopeCopy = match ($reportType) {
         'dept_spending' => 'Supply costs from completed and released requests, grouped by department.',
         'item_usage' => 'Quantities issued from stock, grouped by item and unit.',
@@ -111,10 +117,10 @@
                     <details class="report-visible-columns">
                         <summary><i data-lucide="eye" aria-hidden="true"></i> View table columns</summary>
                         <span>Choose which columns appear in the preview.</span>
-                        <input type="hidden" name="column_visibility" value="{{ request('column_visibility', '0') }}">
+                        <input type="hidden" name="column_visibility" value="1">
                         <div class="report-visible-column-list">
                             @foreach($columns as $column)
-                                <label><input type="checkbox" name="visible_columns[]" value="{{ $column['key'] }}" data-column-visibility @checked(!request()->boolean('column_visibility') || in_array($column['key'], request('visible_columns', []), true))><span>{{ $column['label'] }}</span></label>
+                                <label><input type="checkbox" name="visible_columns[]" value="{{ $column['key'] }}" data-column-visibility @checked(in_array($column['key'], $visibleColumnKeys, true))><span>{{ $column['label'] }}</span></label>
                             @endforeach
                         </div>
                     </details>
@@ -141,7 +147,7 @@
                 <thead>
                     <tr><th scope="col" class="report-row-number">#</th>@foreach($columns as $column)<th scope="col" data-column="{{ $column['key'] }}" @if(!in_array($column['key'], $visibleColumnKeys, true)) hidden @endif class="{{ in_array($column['type'], ['money', 'number']) ? 'is-numeric' : '' }}">{{ $column['label'] }}</th>@endforeach</tr></thead>
                 <tbody>
-                    @forelse($rows as $row)
+                    @forelse($previewRows as $row)
                         <tr data-report-row @if($reportType === 'requisitions') data-detail-url="{{ route('admin.reports.requisitions.details', $row['requisition_id']) }}" @endif tabindex="0" aria-haspopup="dialog" aria-label="Open row details">
                             <th scope="row" class="report-row-number">{{ ($pagination?->firstItem() ?? 1) + $loop->index }}</th>
                             @foreach($columns as $column)<td data-column="{{ $column['key'] }}" data-label="{{ $column['label'] }}" @if(!in_array($column['key'], $visibleColumnKeys, true)) hidden @endif class="{{ in_array($column['type'], ['money', 'number']) ? 'is-numeric' : '' }}">@if($column['type'] === 'money')₱{{ number_format((float) ($row[$column['key']] ?? 0), 2) }}@elseif($column['type'] === 'number'){{ number_format((float) ($row[$column['key']] ?? 0)) }}@else{{ $row[$column['key']] ?? '—' }}@endif</td>@endforeach
